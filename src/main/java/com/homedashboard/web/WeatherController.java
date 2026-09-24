@@ -34,4 +34,12 @@ public class WeatherController {
         .cacheControl(CacheControl.maxAge(java.time.Duration.ofMinutes(5)))
         .body(upstream.getBody() == null ? "null" : upstream.getBody());
   }
+
+  /** Rain radar frames for the weather page map. */
+  @GetMapping(value = "/radar", produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<String> radar() {
+    return ResponseEntity.ok()
+        .cacheControl(CacheControl.noStore())
+        .body(weatherClient.radarFrames());
+  }
 }

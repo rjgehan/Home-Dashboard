@@ -1,285 +1,394 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home Dashboard Prototype</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   </head>
   <body>
-    <main class="dashboard" aria-label="Home dashboard prototype">
-      <section class="home-side" aria-label="Home controls">
-        <header class="overview">
-          <button id="themeButton" class="theme-button" type="button" aria-label="Change dashboard theme">●</button>
-          <div class="date-time">
-            <p class="eyebrow">Today</p>
-            <div id="dateLabel" class="date-label">--</div>
-            <h1 id="currentTime">--:--</h1>
-            <span id="greetingLine" class="greeting-line">Home is ready</span>
-            <div id="overviewMeta" class="overview-meta" aria-live="polite"></div>
+    <!--
+      Layout and class names mirror the Beach dashboard so the two share one stylesheet.
+      <i data-icon="name"> placeholders are swapped for inline SVG icons by app.js on load.
+    -->
+    <main class="dashboard-shell">
+      <section class="dashboard-stage" aria-live="polite">
+        <!-- ================================================================ Home -->
+        <section class="dashboard-page is-active home-page" data-page="home">
+          <div class="home-hero">
+            <div class="home-clock" data-clock>--:--</div>
+            <p class="home-date" data-date>&nbsp;</p>
           </div>
 
-          <button id="weatherButton" class="weather-card" type="button" aria-label="Open weather details">
-            <div id="weatherIcon" class="weather-icon">☀</div>
-            <div class="weather-copy">
-              <strong id="temperature">--°</strong>
-              <span id="weatherSummary">Clear</span>
-              <small id="weatherSubline">High --° · Low --°</small>
-              <div class="weather-inline">
-                <span id="weatherMiniFeels">Feels --°</span>
-                <span id="weatherMiniUv">UV --</span>
+          <div class="home-bento">
+            <div class="hero-weather-card" data-wx-current data-target="weather" role="button" tabindex="0">
+              <div class="bin-alert" data-bin-alert hidden></div>
+              <div class="sun-arc">
+                <svg viewBox="0 0 200 100" aria-hidden="true">
+                  <path class="arc-track" d="M18,92 A82,82 0 0 1 182,92" />
+                  <path class="arc-fill" data-daylight-fill d="" />
+                  <g class="arc-sun-marker" data-daylight-marker transform="translate(18,92)">
+                    <circle r="5" />
+                    <path d="M0,-9 L0,-6.3 M0,6.3 L0,9 M-9,0 L-6.3,0 M6.3,0 L9,0 M-6.4,-6.4 L-4.5,-4.5 M4.5,4.5 L6.4,6.4 M-6.4,6.4 L-4.5,4.5 M4.5,-4.5 L6.4,-6.4" />
+                  </g>
+                </svg>
+                <div class="sun-arc-readout">
+                  <div class="hero-wx-temp"><span data-wx-temp>&mdash;</span>&deg;</div>
+                  <div class="hero-wx-label-row">
+                    <span class="hero-wx-icon-inline" data-wx-icon><i data-icon="weather" data-icon-class="wx-icon"></i></span>
+                    <span data-wx-label>Loading&hellip;</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daylight-labels">
+                <span data-wx-sunrise>&mdash;</span>
+                <span data-wx-sunset>&mdash;</span>
               </div>
             </div>
-          </button>
-        </header>
 
-        <section id="controlGrid" class="control-grid" aria-label="Primary controls"></section>
-      </section>
-
-      <div class="divider" aria-hidden="true"></div>
-
-      <section class="schedule-side" aria-label="Calendar">
-        <section class="schedule-panel calendar-panel" aria-labelledby="calendarTitle">
-          <div class="section-heading">
-            <p class="eyebrow">Shared schedule</p>
-            <h2 id="calendarTitle">Calendar</h2>
+            <div class="home-agenda-card" data-target="calendar" role="button" tabindex="0">
+              <div class="home-agenda-head">
+                <span class="stat-icon-badge"><i data-icon="calendar"></i></span>
+                <span class="stat-label">Coming Up</span>
+              </div>
+              <div class="home-agenda-list" data-home-agenda>
+                <p class="home-agenda-empty">Loading the family calendar&hellip;</p>
+              </div>
+            </div>
           </div>
-          <div id="monthCalendar" class="month-calendar" aria-label="Month calendar"></div>
+
+          <div class="wx-chart-card" data-target="weather" role="button" tabindex="0">
+            <div class="chart-rain-callout" data-rain-callout hidden></div>
+            <svg class="wx-chart" data-wx-chart viewBox="0 0 720 160"></svg>
+          </div>
+
+          <svg class="beach-footer" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-back" d="M0,40 C100,10 200,60 300,35 C400,10 500,55 600,30 C700,10 750,35 800,25 L800,80 L0,80 Z" />
+            <path class="wave-front" d="M0,55 C120,30 220,65 340,45 C460,25 560,60 680,40 C720,32 760,42 800,38 L800,80 L0,80 Z" />
+          </svg>
+
+          <div class="home-timers-widget" data-home-timers hidden>
+            <div class="home-timers-head"><span class="icon-badge"><i data-icon="timer"></i></span><span>Timers</span></div>
+            <div class="home-timers-list"></div>
+          </div>
         </section>
 
-        <section class="schedule-panel upcoming-panel" aria-labelledby="upcomingTitle">
-          <div class="section-heading">
-            <p class="eyebrow">Family</p>
-            <h2 id="upcomingTitle">Coming Up</h2>
+        <!-- ================================================================ Weather -->
+        <section class="dashboard-page" data-page="weather">
+          <div class="wx-layout">
+            <div class="wx-sidebar">
+              <div class="detail-card wx-sidebar-combined" data-wx-current>
+                <p class="wx-hero-place" data-wx-place>Home</p>
+                <span class="wx-hero-icon" data-wx-icon><i data-icon="weather" data-icon-class="wx-icon"></i></span>
+                <div class="wx-hero-temp"><span data-wx-temp>&mdash;</span>&deg;</div>
+                <div class="wx-hero-label" data-wx-label>Loading&hellip;</div>
+                <div class="wx-hero-range">H:<span data-wx-hi>&mdash;</span>&deg;&nbsp;&nbsp;L:<span data-wx-lo>&mdash;</span>&deg;</div>
+
+                <div class="wx-sidebar-divider"></div>
+
+                <div class="detail-head"><i data-icon="weather" data-icon-class="detail-icon"></i>UV Index</div>
+                <div class="wx-uv-row">
+                  <div class="detail-value" data-wx-uv>&mdash;</div>
+                  <div class="uv-scale"><span class="uv-marker" data-wx-uv-marker></span></div>
+                </div>
+
+                <div class="wx-sidebar-divider"></div>
+
+                <div class="wx-sidebar-marine">
+                  <span><i data-icon="wind"></i>Wind <strong data-wx-wind>&mdash;</strong></span>
+                  <span><i data-icon="umbrella"></i>Rain <strong data-wx-rain>&mdash;</strong></span>
+                </div>
+                <div class="wx-sidebar-marine wx-sidebar-aqi-row">
+                  <span>Feels like <strong data-wx-feels>&mdash;</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wx-main">
+              <div class="card wx-main-daily">
+                <div class="card-head"><h3>7-Day Forecast</h3></div>
+                <div class="daily-list" data-wx-daily></div>
+              </div>
+
+              <div class="card wx-radar-card">
+                <div class="radar-wrap">
+                  <div class="radar-map" data-radar-map></div>
+                  <div class="radar-overlay-bar">
+                    <button type="button" class="icon-button" data-radar-play title="Play/Pause"><i data-icon="play"></i></button>
+                    <input type="range" min="0" max="0" value="0" step="any" data-radar-slider />
+                    <span class="radar-time-overlay" data-radar-time></span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="upcomingEvents" class="event-list"></div>
+        </section>
+
+        <!-- ================================================================ Lights -->
+        <section class="dashboard-page" data-page="lights">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Lights &amp; Fans</p>
+              <h1>Lights &amp; Fans</h1>
+            </div>
+            <span class="page-sub">Connected via Home Assistant</span>
+          </div>
+          <div class="tile-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))" data-lights-grid></div>
+        </section>
+
+        <!-- ================================================================ Cameras -->
+        <section class="dashboard-page" data-page="security">
+          <div class="card camera-card">
+            <div class="camera-grid" data-camera-grid>
+              <p class="modal-empty">No cameras configured.</p>
+            </div>
+          </div>
+          <div class="camera-viewer" data-camera-viewer hidden>
+            <div class="camera-viewer-head">
+              <span data-camera-viewer-title></span>
+              <span class="camera-viewer-status" data-camera-viewer-status>Live</span>
+              <button type="button" class="icon-button" data-camera-viewer-close title="Close"><i data-icon="close"></i></button>
+            </div>
+            <img class="camera-viewer-img" data-camera-viewer-img alt="" />
+          </div>
+        </section>
+
+        <!-- ================================================================ Music -->
+        <section class="dashboard-page" data-page="media">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Music &amp; Scenes</p>
+              <h1>Music</h1>
+            </div>
+            <span class="page-sub">Not yet connected &middot; will control Home Assistant devices</span>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Kitchen Music</h3><span class="icon-badge"><i data-icon="music"></i></span></div>
+            <div class="now-playing">
+              <div class="album-art"><i data-icon="music"></i></div>
+              <div>
+                <div class="track-title">Nothing playing</div>
+                <div class="track-artist">CasaTunes &middot; Kitchen</div>
+                <div class="progress-bar"><span style="width: 0%"></span></div>
+              </div>
+            </div>
+            <div class="transport-row">
+              <button type="button" class="icon-button" data-toggle-active title="Previous"><i data-icon="prev"></i></button>
+              <button type="button" class="icon-button play-pause" data-play-pause title="Play/Pause"><i data-icon="pause"></i></button>
+              <button type="button" class="icon-button" data-toggle-active title="Next"><i data-icon="next"></i></button>
+              <div class="slider-row" style="flex: 1; margin-left: 6px">
+                <span class="slider-label"><i data-icon="volume"></i>Volume</span>
+                <input type="range" min="0" max="100" value="55" data-slider="music-vol" />
+                <span class="slider-value" data-slider-value="music-vol" data-unit="%">55%</span>
+              </div>
+            </div>
+            <div class="control-row" style="margin-top: 16px">
+              <span class="row-label">Room</span>
+              <select>
+                <option>Kitchen</option>
+                <option>Family Room</option>
+                <option>Master Bedroom</option>
+                <option>Back Patio</option>
+                <option>Whole House</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Scenes</h3></div>
+            <div class="scene-grid">
+              <button type="button" class="scene-button" data-toggle-active><i data-icon="coffee"></i><span>Good Morning</span></button>
+              <button type="button" class="scene-button" data-toggle-active><i data-icon="movie"></i><span>Movie Night</span></button>
+              <button type="button" class="scene-button" data-toggle-active><i data-icon="kitchen"></i><span>Dinner Time</span></button>
+              <button type="button" class="scene-button" data-toggle-active><i data-icon="moon"></i><span>Bedtime</span></button>
+              <button type="button" class="scene-button" data-toggle-active><i data-icon="party"></i><span>Party Mode</span></button>
+              <button type="button" class="scene-button" data-toggle-active><i data-icon="security"></i><span>Away</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ Calendar -->
+        <section class="dashboard-page" data-page="calendar">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Calendar</p>
+              <h1>Family Schedule</h1>
+            </div>
+          </div>
+          <div class="cal-card card">
+            <div class="cal-toolbar">
+              <button type="button" class="icon-button" data-cal-prev title="Previous"><span style="display: inline-flex; transform: rotate(-90deg)"><i data-icon="chevron"></i></span></button>
+              <button type="button" class="cal-title" data-cal-title></button>
+              <button type="button" class="icon-button" data-cal-next title="Next"><span style="display: inline-flex; transform: rotate(90deg)"><i data-icon="chevron"></i></span></button>
+              <button type="button" class="cal-today-btn" data-cal-today>Today</button>
+            </div>
+            <div class="cal-weekdays" data-cal-weekdays></div>
+            <div class="cal-grid" data-calendar-grid></div>
+          </div>
+        </section>
+
+        <!-- ================================================================ Kitchen -->
+        <section class="dashboard-page" data-page="kitchen">
+          <div class="kitchen-grid">
+            <div class="card kitchen-timers-card">
+              <div class="card-head"><h3>Timers</h3><span class="icon-badge"><i data-icon="timer"></i></span></div>
+              <div class="timer-setup">
+                <div class="timer-wheel-row">
+                  <div class="timer-wheel-frame"></div>
+                  <div class="timer-wheel" data-timer-wheel="hours" data-count="24"></div>
+                  <span class="timer-wheel-unit">hr</span>
+                  <div class="timer-wheel" data-timer-wheel="minutes" data-count="60" data-padded></div>
+                  <span class="timer-wheel-unit">min</span>
+                  <div class="timer-wheel" data-timer-wheel="seconds" data-count="60" data-padded></div>
+                  <span class="timer-wheel-unit">sec</span>
+                </div>
+                <button type="button" class="timer-start-btn" data-timer-custom-start>Start</button>
+              </div>
+              <div class="timer-card-grid" data-timers-list>
+                <p class="modal-empty">No timers running. Set one above.</p>
+              </div>
+            </div>
+
+            <div class="card meal-week-card">
+              <div class="card-head"><h3>This Week</h3><span class="icon-badge"><i data-icon="calendar"></i></span></div>
+              <div class="meal-week" data-meal-week></div>
+            </div>
+
+            <div class="card recipe-launch-card">
+              <div class="card-head"><h3>Recipes</h3><span class="icon-badge"><i data-icon="kitchen"></i></span></div>
+              <button type="button" class="recipe-launch-btn" data-recipe-browse>
+                <span class="recipe-launch-icon"><i data-icon="kitchen"></i></span>
+                <span>View Recipes</span>
+              </button>
+              <button type="button" class="recipe-pin-btn" data-recipe-pinned hidden>
+                <span class="recipe-pin-label">Pinned</span>
+                <span class="recipe-pin-name" data-recipe-pinned-name></span>
+              </button>
+            </div>
+
+            <div class="card kitchen-convert-card">
+              <div class="card-head"><h3>Convert</h3></div>
+              <div class="segmented convert-tabs" data-convert-tabs>
+                <button type="button" class="is-selected" data-convert-tab="volume">Volume</button>
+                <button type="button" data-convert-tab="weight">Weight</button>
+                <button type="button" data-convert-tab="temp">Temp</button>
+              </div>
+              <div class="convert-panel" data-convert-panel="volume">
+                <div class="convert-row">
+                  <input type="number" value="1" data-convert-input />
+                  <select data-convert-from>
+                    <option value="tsp">tsp</option><option value="tbsp">tbsp</option><option value="cup" selected>cup</option>
+                    <option value="flOz">fl oz</option><option value="pint">pint</option><option value="quart">quart</option>
+                    <option value="gallon">gallon</option><option value="ml">ml</option><option value="l">L</option>
+                  </select>
+                </div>
+                <div class="convert-equals">=</div>
+                <div class="convert-row">
+                  <output class="convert-result" data-convert-result></output>
+                  <select data-convert-to>
+                    <option value="tsp">tsp</option><option value="tbsp">tbsp</option><option value="cup">cup</option>
+                    <option value="flOz" selected>fl oz</option><option value="pint">pint</option><option value="quart">quart</option>
+                    <option value="gallon">gallon</option><option value="ml">ml</option><option value="l">L</option>
+                  </select>
+                </div>
+              </div>
+              <div class="convert-panel" data-convert-panel="weight" hidden>
+                <div class="convert-row">
+                  <input type="number" value="1" data-convert-input />
+                  <select data-convert-from>
+                    <option value="oz" selected>oz</option><option value="lb">lb</option><option value="g">g</option><option value="kg">kg</option>
+                  </select>
+                </div>
+                <div class="convert-equals">=</div>
+                <div class="convert-row">
+                  <output class="convert-result" data-convert-result></output>
+                  <select data-convert-to>
+                    <option value="oz">oz</option><option value="lb">lb</option><option value="g" selected>g</option><option value="kg">kg</option>
+                  </select>
+                </div>
+              </div>
+              <div class="convert-panel" data-convert-panel="temp" hidden>
+                <div class="convert-row">
+                  <input type="number" value="1" data-convert-input />
+                  <select data-convert-from>
+                    <option value="f" selected>&deg;F</option><option value="c">&deg;C</option>
+                  </select>
+                </div>
+                <div class="convert-equals">=</div>
+                <div class="convert-row">
+                  <output class="convert-result" data-convert-result></output>
+                  <select data-convert-to>
+                    <option value="f">&deg;F</option><option value="c" selected>&deg;C</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ Grocery -->
+        <section class="dashboard-page" data-page="grocery">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Kitchen</p>
+              <h1>Grocery List</h1>
+            </div>
+            <button type="button" class="ghost-button grocery-clear" data-grocery-clear hidden>Clear ticked</button>
+          </div>
+          <div class="card grocery-card">
+            <form class="grocery-add" data-grocery-add>
+              <input type="text" placeholder="Add an item" aria-label="Add grocery item" autocomplete="off" data-grocery-input />
+              <button type="submit" class="ghost-button">Add</button>
+            </form>
+            <div class="grocery-list" data-grocery-list></div>
+          </div>
+        </section>
+
+        <!-- ================================================================ Theme -->
+        <section class="dashboard-page" data-page="theme">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Appearance</p>
+              <h1>Theme</h1>
+            </div>
+            <span class="page-sub">Pick a mood &middot; saved on this device</span>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Choose a theme</h3></div>
+            <div class="theme-grid" data-theme-grid></div>
+          </div>
         </section>
       </section>
+
+      <nav class="side-nav" aria-label="Dashboard">
+        <div class="nav-rail" data-nav-rail>
+          <span class="nav-indicator" data-nav-indicator></span>
+          <button type="button" class="nav-item is-active" data-target="home"><span class="nav-icon-badge"><i data-icon="home"></i></span><span class="nav-label">Home</span></button>
+          <button type="button" class="nav-item" data-target="weather"><span class="nav-icon-badge"><i data-icon="weather"></i></span><span class="nav-label">Weather</span></button>
+          <button type="button" class="nav-item" data-target="lights"><span class="nav-icon-badge"><i data-icon="lights"></i></span><span class="nav-label">Lights</span></button>
+          <button type="button" class="nav-item" data-target="security"><span class="nav-icon-badge"><i data-icon="camera"></i></span><span class="nav-label">Cameras</span></button>
+          <button type="button" class="nav-item" data-target="media"><span class="nav-icon-badge"><i data-icon="media"></i></span><span class="nav-label">Music</span></button>
+          <button type="button" class="nav-item" data-target="calendar"><span class="nav-icon-badge"><i data-icon="calendar"></i></span><span class="nav-label">Calendar</span></button>
+          <button type="button" class="nav-item" data-target="kitchen"><span class="nav-icon-badge"><i data-icon="kitchen"></i></span><span class="nav-label">Kitchen</span></button>
+          <button type="button" class="nav-item" data-target="grocery"><span class="nav-icon-badge"><i data-icon="basket"></i></span><span class="nav-label">Grocery</span></button>
+          <button type="button" class="nav-item" data-target="theme"><span class="nav-icon-badge"><i data-icon="theme"></i></span><span class="nav-label">Theme</span></button>
+        </div>
+      </nav>
     </main>
 
-    <dialog id="themeDialog" class="control-dialog theme-dialog">
-      <form method="dialog" class="dialog-header">
-        <div>
-          <p class="eyebrow">Display</p>
-          <h2>Theme Color</h2>
+    <div class="modal" data-modal hidden>
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <p class="modal-title" data-modal-title></p>
+          <button type="button" class="icon-button" data-modal-close title="Close"><i data-icon="close"></i></button>
         </div>
-        <button type="submit" class="ghost-button">Close</button>
-      </form>
+        <div class="modal-body" data-modal-body></div>
+      </div>
+    </div>
+    <div class="night-dim" data-night-dim></div>
 
-      <section class="theme-grid" aria-label="Theme choices">
-        <button type="button" data-theme="blue">
-          <span class="theme-swatch blue-swatch"></span>
-          <strong>Morning Blue</strong>
-          <small>Soft white and blue</small>
-        </button>
-        <button type="button" data-theme="night">
-          <span class="theme-swatch night-swatch"></span>
-          <strong>Night Slate</strong>
-          <small>Dark and quiet</small>
-        </button>
-        <button type="button" data-theme="midnight">
-          <span class="theme-swatch midnight-swatch"></span>
-          <strong>Midnight</strong>
-          <small>Deep tablet mode</small>
-        </button>
-        <button type="button" data-theme="holiday">
-          <span class="theme-swatch holiday-swatch"></span>
-          <strong>Christmas</strong>
-          <small>Evergreen, lights, and trees</small>
-        </button>
-        <button type="button" data-theme="winter">
-          <span class="theme-swatch winter-swatch"></span>
-          <strong>Winter Snow</strong>
-          <small>Frosted blue with snow</small>
-        </button>
-        <button type="button" data-theme="easter">
-          <span class="theme-swatch easter-swatch"></span>
-          <strong>Easter</strong>
-          <small>Pastels, eggs, and spring</small>
-        </button>
-        <button type="button" data-theme="july">
-          <span class="theme-swatch july-swatch"></span>
-          <strong>Fourth of July</strong>
-          <small>Stars, blue, and fireworks</small>
-        </button>
-        <button type="button" data-theme="halloween">
-          <span class="theme-swatch halloween-swatch"></span>
-          <strong>Halloween</strong>
-          <small>Plum, lanterns, and glow</small>
-        </button>
-      </section>
-    </dialog>
-
-    <dialog id="weatherDialog" class="control-dialog weather-dialog">
-      <form method="dialog" class="dialog-header">
-        <div>
-          <p class="eyebrow">Weather</p>
-          <h2>Outside</h2>
-        </div>
-        <button type="submit" class="ghost-button">Close</button>
-      </form>
-
-      <section class="weather-current" aria-label="Current weather details">
-        <div class="weather-current-main">
-          <span id="weatherDialogIcon">☀</span>
-          <strong id="weatherDialogTemp">--°</strong>
-          <small id="weatherDialogSummary">Loading</small>
-        </div>
-        <dl class="weather-metrics">
-          <div>
-            <dt>Feels Like</dt>
-            <dd id="feelsLike">--°</dd>
-          </div>
-          <div>
-            <dt>Wind</dt>
-            <dd id="windSpeed">--</dd>
-          </div>
-          <div>
-            <dt>Rain</dt>
-            <dd id="rainChance">--</dd>
-          </div>
-          <div>
-            <dt>UV Index</dt>
-            <dd id="uvIndex">--</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="weekly-weather" aria-label="Weekly forecast">
-        <div class="section-heading weather-section-heading">
-          <p class="eyebrow">Forecast</p>
-          <h2>This Week</h2>
-        </div>
-        <div id="weeklyForecast" class="weekly-forecast"></div>
-      </section>
-    </dialog>
-
-    <dialog id="lightsDialog" class="control-dialog">
-      <form method="dialog" class="dialog-header">
-        <div>
-          <p class="eyebrow">Exterior</p>
-          <h2>Outdoor Lights</h2>
-        </div>
-        <button type="submit" class="ghost-button">Close</button>
-      </form>
-
-      <section class="dialog-actions" aria-label="Outdoor light scenes" data-light-scenes>
-        <button type="button" data-light-scene="on">All On</button>
-        <button type="button" data-light-scene="off">All Off</button>
-      </section>
-
-      <section class="dialog-list" aria-label="Outdoor light controls">
-        <article class="dialog-row" data-light-row="gazeboLights">
-          <div>
-            <strong>Gazebo Lights</strong>
-            <span data-light-status="gazeboLights">Back patio</span>
-          </div>
-          <div class="dialog-row-actions">
-            <button type="button" data-light-entity-action="gazeboLights" data-light-action="on">On</button>
-            <button type="button" data-light-entity-action="gazeboLights" data-light-action="off">Off</button>
-          </div>
-        </article>
-        <article class="dialog-row" data-light-row="tableLights">
-          <div>
-            <strong>Table Lights</strong>
-            <span data-light-status="tableLights">Outdoor table</span>
-          </div>
-          <div class="dialog-row-actions">
-            <button type="button" data-light-entity-action="tableLights" data-light-action="on">On</button>
-            <button type="button" data-light-entity-action="tableLights" data-light-action="off">Off</button>
-          </div>
-        </article>
-        <article class="dialog-row" data-light-row="couchLights">
-          <div>
-            <strong>Couch Lights</strong>
-            <span data-light-status="couchLights">Outdoor seating</span>
-          </div>
-          <div class="dialog-row-actions">
-            <button type="button" data-light-entity-action="couchLights" data-light-action="on">On</button>
-            <button type="button" data-light-entity-action="couchLights" data-light-action="off">Off</button>
-          </div>
-        </article>
-      </section>
-    </dialog>
-
-    <dialog id="fansDialog" class="control-dialog">
-      <form method="dialog" class="dialog-header">
-        <div>
-          <p class="eyebrow">Airflow</p>
-          <h2>Ceiling Fans</h2>
-        </div>
-        <button type="submit" class="ghost-button">Close</button>
-      </form>
-
-      <section class="fan-panel" aria-label="Family room fan controls">
-        <div class="fan-heading">
-          <strong>Family Room</strong>
-          <span>Fan and two lights</span>
-        </div>
-        <label class="slider-control fan-speed-control">
-          <span>
-            <strong>Fan Speed</strong>
-            <output data-slider-output="familyRoomFan">0%</output>
-          </span>
-          <input type="range" min="10" max="100" step="10" value="50" data-fan-slider="familyRoomFan" />
-        </label>
-        <button class="fan-off-button" type="button" data-fan-off="familyRoomFan">Turn Fan Off</button>
-        <div class="lights-heading">
-          <span>Lights</span>
-        </div>
-        <div class="light-sliders">
-          <label class="slider-control light-control">
-            <span>
-              <strong>Main Light</strong>
-              <output data-slider-output="familyRoomMainLight">0%</output>
-            </span>
-            <input type="range" min="0" max="100" step="1" value="0" data-light-slider="familyRoomMainLight" />
-          </label>
-          <label class="slider-control light-control">
-            <span>
-              <strong>Accent Light</strong>
-              <output data-slider-output="familyRoomAccentLight">0%</output>
-            </span>
-            <input type="range" min="0" max="100" step="1" value="0" data-light-slider="familyRoomAccentLight" />
-          </label>
-        </div>
-      </section>
-
-      <section class="fan-panel" aria-label="Master bedroom fan controls">
-        <div class="fan-heading">
-          <strong>Master Bedroom</strong>
-          <span>Fan and two lights</span>
-        </div>
-        <label class="slider-control fan-speed-control">
-          <span>
-            <strong>Fan Speed</strong>
-            <output data-slider-output="mainBedroomFan">0%</output>
-          </span>
-          <input type="range" min="10" max="100" step="10" value="50" data-fan-slider="mainBedroomFan" />
-        </label>
-        <button class="fan-off-button" type="button" data-fan-off="mainBedroomFan">Turn Fan Off</button>
-        <div class="lights-heading">
-          <span>Lights</span>
-        </div>
-        <div class="light-sliders">
-          <label class="slider-control light-control">
-            <span>
-              <strong>Main Light</strong>
-              <output data-slider-output="mainBedroomMainLight">0%</output>
-            </span>
-            <input type="range" min="0" max="100" step="1" value="0" data-light-slider="mainBedroomMainLight" />
-          </label>
-          <label class="slider-control light-control">
-            <span>
-              <strong>Accent Light</strong>
-              <output data-slider-output="mainBedroomAccentLight">0%</output>
-            </span>
-            <input type="range" min="0" max="100" step="1" value="0" data-light-slider="mainBedroomAccentLight" />
-          </label>
-        </div>
-      </section>
-    </dialog>
-
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="config.js"></script>
     <script src="app.js"></script>
   </body>

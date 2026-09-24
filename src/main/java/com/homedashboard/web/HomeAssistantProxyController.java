@@ -31,6 +31,7 @@ import org.springframework.http.HttpStatus;
  * <ul>
  *   <li>{@code GET  /api/dashboard/home-assistant/states/{entityId}}
  *   <li>{@code GET  /api/dashboard/home-assistant/calendars/{entityId}?start=&end=}
+ *   <li>{@code GET  /api/dashboard/home-assistant/camera/{entityId}} (camera still image)
  *   <li>{@code POST /api/dashboard/home-assistant/services/{domain}/{service}}
  * </ul>
  */
@@ -99,6 +100,26 @@ public class HomeAssistantProxyController {
     }
 
     return passThrough(client.get("/calendars/" + entityId, query));
+  }
+
+  /** Current still from a Home Assistant camera, for the Cameras page tiles and live viewer. */
+  @GetMapping("/camera/{entityId}")
+  public ResponseEntity<byte[]> cameraSnapshot(@PathVariable String entityId) {
+    requireEntityId(entityId);
+    if (!entityId.startsWith("camera.")) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not a camera entity: " + entityId);
+    }
+
+    ResponseEntity<byte[]> upstream = client.getBytes("/camera_proxy/" + entityId);
+    MediaType type =
+        upstream.getHeaders().getContentType() == null
+            ? MediaType.IMAGE_JPEG
+            : upstream.getHeaders().getContentType();
+
+    return ResponseEntity.status(upstream.getStatusCode())
+        .contentType(type)
+        .cacheControl(CacheControl.noStore())
+        .body(upstream.getBody() == null ? new byte[0] : upstream.getBody());
   }
 
   @PostMapping("/services/{domain}/{service}")

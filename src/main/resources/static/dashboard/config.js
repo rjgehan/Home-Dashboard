@@ -1,12 +1,11 @@
 // Public dashboard configuration. This file is served to the browser and committed
 // to the repository, so it holds nothing secret and nothing that identifies a house:
-// the two same-origin API routes, Home Assistant entity ids, and the card layout.
+// the same-origin API routes, Home Assistant entity ids, and the card layout.
 //
-// The Home Assistant token and the house coordinates live in server configuration
-// (HOME_ASSISTANT_TOKEN, DASHBOARD_LATITUDE, DASHBOARD_LONGITUDE). See the README.
+// The Home Assistant token, the house coordinates, the iCloud login and the camera
+// stream URLs live in server configuration (.env). See the README.
 //
-// The entity ids below are placeholders. Replace them with your own - in Home
-// Assistant, Developer Tools > States lists every id you can use.
+// Entity ids come from Home Assistant: Developer Tools > States lists every one.
 
 window.HA_CONFIG = {
   // Spring proxies Home Assistant through this same-origin API.
@@ -15,91 +14,76 @@ window.HA_CONFIG = {
   // Spring fetches the forecast, so the browser never learns where the house is.
   weatherApiUrl: "/api/dashboard/weather",
 
+  // Rain radar frames for the Weather page map, also fetched by Spring.
+  radarApiUrl: "/api/dashboard/radar",
+
+  // iCloud family calendar (CalDAV), read by Spring. When it isn't configured the dashboard falls
+  // back to the Home Assistant calendar entity below.
+  calendarApiUrl: "/api/dashboard/calendar",
+
+  // RTSP cameras, snapshotted by Spring. The names and stream URLs live in DASHBOARD_CAMERAS on the
+  // server; the Home Assistant cameras in dashboard.cameras are shown alongside them.
+  camerasApiUrl: "/api/dashboard/cameras",
+
+  // Meal Planner (week plan, recipes, grocery list), proxied by Spring so its API key stays there.
+  kitchenApiUrl: "/api/dashboard/kitchen",
+
   entities: {
+    bigCouchLights: "switch.big_couch_lights",
     tableLights: "switch.table_lights",
-    xmasTree: "switch.christmas_tree",
-    couchLights: "switch.couch_lights",
-    gazeboLights: "switch.gazebo_lights",
+    xmasTree: "switch.tree_socket_1",
+    // Hubspace; "Porch Lights" in the Hubspace app, "Front lights" in Home Assistant.
+    porchLights: "switch.front_lights_switch",
     doorbellCamera: "camera.front_door",
 
-    kitchenMedia: "media_player.kitchen",
-
     familyRoomFan: "fan.family_room_fan",
-    familyRoomMainLight: "light.family_room_fan_light",
-    familyRoomAccentLight: "light.family_room_fan",
+    familyRoomLight: "light.family_room_fan",
+    familyRoomLight2: "light.family_room_fan_light_2",
     mainBedroomFan: "fan.main_bedroom_fan",
-    mainBedroomMainLight: "light.main_bedroom_fan_light",
-    mainBedroomAccentLight: "light.main_bedroom_fan",
+    mainBedroomLight: "light.main_bedroom_fan",
+    mainBedroomLight2: "light.main_bedroom_fan_light_2",
 
-    weather: "weather.forecast_home",
+    // Only used if the iCloud calendar isn't configured on the server.
     calendar: "calendar.the_squad",
-
-    topOven: "water_heater.oven",
-    cookTimeRemaining: "sensor.oven_cook_time_remaining",
-    cooktopStatus: "binary_sensor.cooktop_status",
-    bottomOven: "sensor.lower_oven_cook_mode",
-
-    fuelLevel: "sensor.vehicle_fuel_level",
-    sleepScore: "sensor.cpap_total_myair_score",
-    dishwasherClean: "binary_sensor.dishwasher_is_clean",
-    carBattery: "sensor.vehicle_battery_level",
-    engine: "binary_sensor.vehicle_engine",
-    airConditioner: "binary_sensor.vehicle_air_conditioner",
   },
 
   dashboard: {
-    quickControls: [
-      { key: "tableLights", name: "Table Lights", icon: "TL", action: "toggle" },
-      { key: "xmasTree", name: "X-mas Tree", icon: "XT", action: "toggle" },
-      { key: "couchLights", name: "Couch Lights", icon: "CL", action: "toggle" },
-      { key: "gazeboLights", name: "Gazebo Lights", icon: "GZ", action: "toggle" },
-      { key: "doorbellCamera", name: "Doorbell", icon: "CAM", action: "status" },
-      { key: "familyRoomMainLight", name: "Fan Main", icon: "FM", action: "toggle" },
-      { key: "familyRoomAccentLight", name: "Fan Accent", icon: "FA", action: "toggle" },
+    // Label shown above the temperature on the Weather page. Just a name, not a location.
+    locationName: "Home",
+
+    // Colour for calendar events from the Home Assistant fallback calendar.
+    calendarColor: "#75d4f2",
+
+    // On/off cards on the Lights page, next to the ceiling fans.
+    lightToggles: [
+      { key: "porchLights", name: "Porch Lights" },
+      { key: "bigCouchLights", name: "Big Couch" },
+      { key: "tableLights", name: "Table Lights" },
+      { key: "xmasTree", name: "Christmas Tree" },
     ],
+
+    // Home Assistant cameras on the Cameras page, shown after the RTSP ones, e.g.
+    // [{ key: "doorbellCamera", name: "Front Door" }]. The Ring doorbell can't give stills, so none.
+    cameras: [],
 
     fanGroups: [
       {
         fanKey: "familyRoomFan",
         name: "Family Room Fan",
+        // Card chips: fan speed, then each light (warm and cool colouring).
         lights: [
-          { key: "familyRoomMainLight", name: "Main" },
-          { key: "familyRoomAccentLight", name: "Accent" },
+          { key: "familyRoomLight", name: "Light 1" },
+          { key: "familyRoomLight2", name: "Light 2" },
         ],
       },
       {
         fanKey: "mainBedroomFan",
         name: "Main Bedroom Fan",
         lights: [
-          { key: "mainBedroomMainLight", name: "Main" },
-          { key: "mainBedroomAccentLight", name: "Accent" },
+          { key: "mainBedroomLight", name: "Light 1" },
+          { key: "mainBedroomLight2", name: "Light 2" },
         ],
       },
     ],
-
-    kitchenItems: [
-      { key: "topOven", name: "Top Oven" },
-      { key: "cookTimeRemaining", name: "Time Remaining" },
-      { key: "cooktopStatus", name: "Cooktop" },
-      { key: "bottomOven", name: "Bottom Oven" },
-    ],
-
-    badges: [
-      { key: "fuelLevel", name: "Fuel" },
-      { key: "sleepScore", name: "Sleep" },
-      { key: "dishwasherClean", name: "Dishwasher", formatter: "dishwasherClean" },
-    ],
-
-    vehicleItems: [
-      { key: "carBattery", name: "Battery" },
-      { key: "fuelLevel", name: "Fuel" },
-      { key: "engine", name: "Engine" },
-      { key: "airConditioner", name: "AC" },
-    ],
-
-    lightPresets: [25, 50, 75, 100],
-
-    // Optional image for the vehicle card. Point it at your own asset.
-    vehicleImageUrl: "",
   },
 };

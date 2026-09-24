@@ -74,6 +74,22 @@ public class HomeAssistantClient {
     }
   }
 
+  /** Forwards a GET to {@code {baseUrl}/api/{path}} and returns the raw bytes, for camera images. */
+  public ResponseEntity<byte[]> getBytes(String path) {
+    URI uri = buildUri(path, null);
+
+    try {
+      return restClient
+          .get()
+          .uri(uri)
+          .header(HttpHeaders.AUTHORIZATION, "Bearer " + properties.getToken())
+          .retrieve()
+          .toEntity(byte[].class);
+    } catch (ResourceAccessException ex) {
+      throw unreachable(uri, ex);
+    }
+  }
+
   /** Forwards a POST to {@code {baseUrl}/api/{path}} with a JSON body. */
   public ResponseEntity<String> post(String path, Map<String, Object> body) {
     URI uri = buildUri(path, null);

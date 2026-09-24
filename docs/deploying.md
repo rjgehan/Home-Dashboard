@@ -71,7 +71,7 @@ That is the last manual step. From now on, pushing to `main` is the deploy.
 | `docker-compose.yml` | The dashboard plus Watchtower, on a plain Docker host |
 | `casaos/docker-compose.yml` | The same app, annotated for CasaOS Custom Install |
 | `casaos/watchtower-compose.yml` | Watchtower as its own CasaOS app |
-| `.env` | The token and coordinates. Gitignored, and it must stay that way |
+| `.env` | Token, coordinates, iCloud password, camera URLs, Meal Planner key. Gitignored, and it must stay that way |
 
 The publish job declares `needs: test`, so a failing suite means no new image, which means Watchtower
 has nothing to deploy. A broken commit leaves the running dashboard alone.
@@ -113,7 +113,12 @@ install form instead. Nothing secret is committed there - the token and coordina
 
 **Entity ids are baked into the image.** `config.js` is served from inside the jar, so pointing the
 dashboard at different Home Assistant entities means editing the file and pushing, which
-auto-deploys. Only the token, coordinates and timezone are runtime settings.
+auto-deploys. The token, coordinates, timezone, calendar login, camera list and Meal Planner
+settings are runtime settings.
+
+**Cameras need ffmpeg, which the image includes.** Running from source instead, install it first
+(`winget install Gyan.FFmpeg` on Windows). A container reaches RTSP cameras on the LAN by IP like any
+other device; `.local` names won't resolve, the same as for Home Assistant.
 
 **Watchtower needs to see the same tag move.** It compares the digest behind `:latest`. Pinning a sha
 tag disables updates for that container by design.

@@ -26,6 +26,13 @@ services:
       DASHBOARD_LATITUDE: ""
       DASHBOARD_LONGITUDE: ""
       DASHBOARD_TIMEZONE: "auto"
+      CALDAV_USERNAME: ""
+      CALDAV_APP_PASSWORD: ""
+      CALDAV_CALENDARS: ""
+      DASHBOARD_CAMERAS: ""
+      MEALS_URL: ""
+      MEALS_API_KEY: ""
+      MEALS_HOUSEHOLD_ID: ""
 
     labels:
       # Watchtower only touches containers carrying this label.
@@ -55,6 +62,27 @@ services:
         - container: DASHBOARD_TIMEZONE
           description:
             en_us: "IANA timezone such as America/New_York, or 'auto' to derive it from the coordinates."
+        - container: CALDAV_USERNAME
+          description:
+            en_us: "Optional. Apple ID email for the iCloud family calendar. Blank uses the Home Assistant calendar."
+        - container: CALDAV_APP_PASSWORD
+          description:
+            en_us: "Apple app-specific password (account.apple.com > Sign-In and Security), not the Apple ID password."
+        - container: CALDAV_CALENDARS
+          description:
+            en_us: "Optional. Comma-separated iCloud calendar names to show. Blank shows all of them."
+        - container: DASHBOARD_CAMERAS
+          description:
+            en_us: "Optional. RTSP cameras as Name|rtsp://user:pass@host:554/stream pairs, comma-separated."
+        - container: MEALS_URL
+          description:
+            en_us: "Optional. Meal Planner address for the meal plan, recipes and grocery list."
+        - container: MEALS_API_KEY
+          description:
+            en_us: "Meal Planner integration API key. Stays on the server."
+        - container: MEALS_HOUSEHOLD_ID
+          description:
+            en_us: "Optional. Which Meal Planner household to show; blank uses the first one."
       ports:
         - container: "8080"
           description:
@@ -78,10 +106,10 @@ x-casaos:
     en_us: Wall-tablet dashboard for a Home Assistant house
   description:
     en_us: >-
-      Lights, fans, ceiling-fan groups, the family calendar, the forecast and the
-      kitchen on one glanceable screen. A small Spring Boot service fronts Home
-      Assistant so the access token stays on the server, and fetches the
-      Open-Meteo forecast so the house coordinates never reach the browser.
+      Lights, fans, cameras, the family calendar, the forecast and radar, and the
+      kitchen's meal plan, recipes and grocery list on one glanceable screen. A small
+      Spring Boot service keeps every secret on the server: the Home Assistant token,
+      the house coordinates, the iCloud password, camera logins and the Meal Planner key.
   # Optional. Point at any reachable PNG, e.g. a raw file in this repository.
   icon: ""
   thumbnail: ""

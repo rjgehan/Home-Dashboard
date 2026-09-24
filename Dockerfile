@@ -16,8 +16,9 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 
 # curl is only here so the container healthcheck can hit /actuator/health.
+# ffmpeg grabs still frames from the RTSP cameras for the Cameras page.
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends curl \
+  && apt-get install -y --no-install-recommends curl ffmpeg \
   && rm -rf /var/lib/apt/lists/* \
   && useradd --system --create-home --uid 10001 dashboard
 

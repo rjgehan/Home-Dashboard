@@ -19,6 +19,13 @@ services:
       DASHBOARD_LATITUDE: ${DASHBOARD_LATITUDE}
       DASHBOARD_LONGITUDE: ${DASHBOARD_LONGITUDE}
       DASHBOARD_TIMEZONE: ${DASHBOARD_TIMEZONE:-auto}
+      CALDAV_USERNAME: ${CALDAV_USERNAME:-}
+      CALDAV_APP_PASSWORD: ${CALDAV_APP_PASSWORD:-}
+      CALDAV_CALENDARS: ${CALDAV_CALENDARS:-}
+      DASHBOARD_CAMERAS: ${DASHBOARD_CAMERAS:-}
+      MEALS_URL: ${MEALS_URL:-}
+      MEALS_API_KEY: ${MEALS_API_KEY:-}
+      MEALS_HOUSEHOLD_ID: ${MEALS_HOUSEHOLD_ID:-}
     labels:
       # Watchtower only touches containers carrying this label.
       com.centurylinklabs.watchtower.enable: "true"

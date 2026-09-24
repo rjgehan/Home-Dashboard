@@ -19,10 +19,21 @@ public class StartupSummary {
 
   private final HomeAssistantProperties homeAssistant;
   private final WeatherProperties weather;
+  private final CalendarProperties calendar;
+  private final CameraProperties cameras;
+  private final MealPlannerProperties meals;
 
-  public StartupSummary(HomeAssistantProperties homeAssistant, WeatherProperties weather) {
+  public StartupSummary(
+      HomeAssistantProperties homeAssistant,
+      WeatherProperties weather,
+      CalendarProperties calendar,
+      CameraProperties cameras,
+      MealPlannerProperties meals) {
     this.homeAssistant = homeAssistant;
     this.weather = weather;
+    this.calendar = calendar;
+    this.cameras = cameras;
+    this.meals = meals;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -41,6 +52,29 @@ public class StartupSummary {
       log.warn(
           "No forecast location configured. The weather card will stay empty until"
               + " DASHBOARD_LATITUDE and DASHBOARD_LONGITUDE are set.");
+    }
+
+    if (calendar.isConfigured()) {
+      log.info("Calendar: iCloud CalDAV for {}", calendar.getUsername());
+    } else {
+      log.info(
+          "iCloud calendar not configured (CALDAV_USERNAME, CALDAV_APP_PASSWORD);"
+              + " the dashboard uses the Home Assistant calendar entity instead.");
+    }
+
+    int cameraCount = cameras.cameras().size();
+    if (cameraCount > 0) {
+      log.info("Cameras: {}", cameras.cameras().stream().map(CameraProperties.Camera::name).toList());
+    } else {
+      log.info("No RTSP cameras configured (DASHBOARD_CAMERAS).");
+    }
+
+    if (meals.isConfigured()) {
+      log.info("Meal Planner: {}", meals.normalizedUrl());
+    } else {
+      log.info(
+          "Meal Planner not configured (MEALS_URL, MEALS_API_KEY); the meal plan, recipes and"
+              + " grocery list will say so.");
     }
   }
 }

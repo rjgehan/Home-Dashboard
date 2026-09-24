@@ -1,0 +1,46 @@
+package com.homedashboard.web;
+
+import com.homedashboard.service.CameraService;
+import java.util.List;
+import org.springframework.http.CacheControl;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * RTSP cameras for the Cameras page. The list only carries names and ids; the stream URLs, which
+ * hold the camera passwords, never leave the server.
+ */
+@RestController
+@RequestMapping("/api/dashboard/cameras")
+public class CameraController {
+
+  private final CameraService cameraService;
+
+  public CameraController(CameraService cameraService) {
+    this.cameraService = cameraService;
+  }
+
+  @GetMapping
+  public List<CameraSummary> cameras() {
+    return cameraService.cameras().stream().map(c -> new CameraSummary(c.id(), c.name())).toList();
+  }
+
+  @GetMapping("/{id}/snapshot")
+  public ResponseEntity<byte[]> snapshot(@PathVariable String id) {
+    byte[] jpeg = cameraService.snapshot(id);
+    if (jpeg == null) {
+      return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).build();
+    }
+    return ResponseEntity.ok()
+        .contentType(MediaType.IMAGE_JPEG)
+        .cacheControl(CacheControl.noStore())
+        .body(jpeg);
+  }
+
+  public record CameraSummary(String id, String name) {}
+}

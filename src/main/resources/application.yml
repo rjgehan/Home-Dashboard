@@ -21,6 +21,21 @@ dashboard:
     longitude: ${DASHBOARD_LONGITUDE:}
     timezone: ${DASHBOARD_TIMEZONE:auto}
     forecast-days: 7
+  calendar:
+    # iCloud family calendar over CalDAV. The app-specific password stays on the server.
+    username: ${CALDAV_USERNAME:}
+    app-password: ${CALDAV_APP_PASSWORD:}
+    # Comma-separated calendar names; blank shows every calendar on the account.
+    calendars: ${CALDAV_CALENDARS:}
+  meals:
+    # The Meal Planner (week plan, recipes, grocery list) - same values as the Beach dashboard.
+    url: ${MEALS_URL:}
+    api-key: ${MEALS_API_KEY:}
+    # Blank uses the first household the planner lists.
+    household-id: ${MEALS_HOUSEHOLD_ID:}
+  cameras:
+    # "Name|rtsp://user:pass@host:554/stream" entries, comma-separated. Stays on the server.
+    list: ${DASHBOARD_CAMERAS:}
 
 home-assistant:
   # Secrets stay here, never in the browser-side config.js.

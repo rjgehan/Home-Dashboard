@@ -92,6 +92,33 @@ class HomeDashboardApplicationTests {
   }
 
   @Test
+  void calendarReportsNotConfiguredSoTheDashboardFallsBackToHomeAssistant() throws Exception {
+    mockMvc
+        .perform(get("/api/dashboard/calendar"))
+        .andExpect(status().isServiceUnavailable())
+        .andExpect(jsonPath("$.error").value("calendar_not_configured"));
+  }
+
+  @Test
+  void kitchenRoutesReportTheMealPlannerIsNotConnected() throws Exception {
+    // 503, not 502: the Kitchen page shows "not connected" rather than "can't reach".
+    mockMvc.perform(get("/api/dashboard/kitchen/plan")).andExpect(status().isServiceUnavailable());
+    mockMvc.perform(get("/api/dashboard/kitchen/grocery")).andExpect(status().isServiceUnavailable());
+    mockMvc.perform(get("/api/dashboard/kitchen/recipes")).andExpect(status().isServiceUnavailable());
+  }
+
+  @Test
+  void cameraListIsEmptyWithoutConfiguredCameras() throws Exception {
+    mockMvc
+        .perform(get("/api/dashboard/cameras"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.length()").value(0));
+    mockMvc
+        .perform(get("/api/dashboard/cameras/front-door/snapshot"))
+        .andExpect(status().isServiceUnavailable());
+  }
+
+  @Test
   void stateRequestsFailCleanlyWhenHomeAssistantIsNotConfigured() throws Exception {
     mockMvc
         .perform(get("/api/dashboard/home-assistant/states/light.family_room_fan"))
