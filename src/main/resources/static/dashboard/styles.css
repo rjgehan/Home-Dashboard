@@ -3630,6 +3630,10 @@ button.meal-item:hover {
     cursor: pointer;
     overflow: hidden;
     transition: transform 160ms ease, box-shadow 160ms ease;
+    /* The card's content must not size the row: without this a busy fortnight made the card, and
+       so the whole top row, taller and pushed the temperature chart off the bottom of the tablet.
+       With size containment it just stretches to the weather card's height and scrolls inside. */
+    contain: size;
 }
 
 .home-agenda-card:hover {
@@ -3659,9 +3663,23 @@ button.meal-item:hover {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
-    mask-image: linear-gradient(180deg, #000 82%, transparent);
+    /* Swipe to scroll on the tablet; the drag stays inside the list rather than moving the page. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    padding-right: 4px;
+}
+
+.home-agenda-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.home-agenda-list::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: var(--line);
 }
 
 .home-agenda-day {
@@ -3731,6 +3749,11 @@ button.meal-item:hover {
 @media (max-width: 900px) {
     .home-bento {
         grid-template-columns: 1fr;
+    }
+
+    /* Stacked, there's no weather card beside it to take its height from. */
+    .home-agenda-card {
+        height: 320px;
     }
 }
 
