@@ -67,7 +67,6 @@ window.HA_CONFIG = {
       { key: "porchLights", name: "Porch Lights" },
       { key: "bigCouchLights", name: "Big Couch" },
       { key: "tableLights", name: "Table Lights" },
-      { key: "xmasTree", name: "Christmas Tree" },
       { key: "livingRoomTree", name: "Living Room Tree" },
       { key: "denTree", name: "Den Tree" },
       { key: "theClauses", name: "The Clauses" },
