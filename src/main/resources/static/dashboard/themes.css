@@ -106,6 +106,12 @@
     z-index: 0;
 }
 
+/* --fx-opacity is set by app.js from the time of day, so the decorations dim with the page. */
+.fx-bg,
+.fx-fg {
+    opacity: var(--fx-opacity, 1);
+}
+
 .fx-fg {
     z-index: 20;
 }
@@ -315,6 +321,7 @@ html[data-fx] .side-nav::after {
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     pointer-events: none;
     animation: fx-stripes 2.4s linear infinite;
+    opacity: var(--fx-opacity, 1);
 }
 
 @keyframes fx-stripes {
@@ -363,7 +370,7 @@ html[data-fx] :is(.home-agenda-card, .wx-chart-card, .fan-card)::after {
     pointer-events: none;
 }
 
-[data-theme="halloween"] :is(.home-agenda-card, .wx-chart-card, .fan-card)::after {
+html[data-fx="halloween"] :is(.home-agenda-card, .wx-chart-card, .fan-card)::after {
     top: 0;
     right: auto;
     left: 0;
@@ -380,10 +387,10 @@ html[data-fx] :is(.home-agenda-card, .wx-chart-card, .fan-card)::after {
     position: relative;
 }
 
-[data-theme="christmas"] .hero-weather-card::after,
-[data-theme="christmas"] .home-agenda-card::after,
-[data-theme="christmas"] .wx-chart-card::after,
-[data-theme="christmas"] .fan-card::after {
+html[data-fx="christmas"] .hero-weather-card::after,
+html[data-fx="christmas"] .home-agenda-card::after,
+html[data-fx="christmas"] .wx-chart-card::after,
+html[data-fx="christmas"] .fan-card::after {
     content: "";
     position: absolute;
     top: -3px;
@@ -441,4 +448,19 @@ html[data-fx] .beach-footer {
     .fx-stand-right {
         right: 100px;
     }
+}
+
+/* ---- Night (app.js adds .is-night from midnight to 6am): everything that moves stops. ----
+   Animations are cut to one 1ms run, so each settles on its final frame: bulbs lit, stripes still,
+   fog and ornaments at rest. The canvas particles are cleared by themefx.js and hidden here. */
+html.is-night *,
+html.is-night *::before,
+html.is-night *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+}
+
+html.is-night .fx-canvas {
+    display: none;
 }

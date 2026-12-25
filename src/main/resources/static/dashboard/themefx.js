@@ -632,6 +632,7 @@
         let h = 0;
         let frameId = 0;
         let last = 0;
+        let paused = false;
 
         function render(now) {
             ctx.clearRect(0, 0, w, h);
@@ -648,7 +649,7 @@
             canvas.style.height = `${h}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             simulation.init(w, h);
-            if (still) {
+            if (still && !paused) {
                 render(0);
             }
         }
@@ -661,11 +662,34 @@
             frameId = requestAnimationFrame(frame);
         }
 
-        resize();
-        if (!still) {
-            frameId = requestAnimationFrame(frame);
+        function start() {
+            last = 0;
+            if (still) {
+                render(0);
+            } else {
+                frameId = requestAnimationFrame(frame);
+            }
         }
-        return { resize, stop: () => cancelAnimationFrame(frameId) };
+
+        // Night: stop the loop and wipe the canvas so nothing is left hanging mid-air.
+        function pause() {
+            if (!paused) {
+                paused = true;
+                cancelAnimationFrame(frameId);
+                ctx.clearRect(0, 0, w, h);
+            }
+        }
+
+        function resume() {
+            if (paused) {
+                paused = false;
+                start();
+            }
+        }
+
+        resize();
+        start();
+        return { resize, pause, resume, stop: () => cancelAnimationFrame(frameId) };
     }
 
     /* ==================================================================================
@@ -737,6 +761,9 @@
         canvas.className = "fx-canvas";
         fg.appendChild(canvas);
         sim = runSim(canvas, spec.sim());
+        if (document.documentElement.classList.contains("is-night")) {
+            sim.pause();
+        }
         document.body.appendChild(root);
 
         resizeHandler = () => {
@@ -781,5 +808,16 @@
         }
     }
 
-    window.ThemeFx = { apply };
+    // Night: the particles stop and clear (the CSS freezes the rest, see themes.css).
+    function setNight(on) {
+        if (sim) {
+            if (on) {
+                sim.pause();
+            } else {
+                sim.resume();
+            }
+        }
+    }
+
+    window.ThemeFx = { apply, setNight };
 })();
