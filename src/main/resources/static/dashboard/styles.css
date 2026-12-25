@@ -3985,26 +3985,27 @@ button.meal-item:hover {
 }
 
 /* ==========================================================================
-   Tablet / desktop: fill the whole screen. 100vh is the tallest the viewport gets (address bar
-   hidden), so on a tablet browser it can disagree with what's visible; dvh tracks the real height.
-   The top and bottom gaps are trimmed from 28px to 10px so the frame reaches the screen edges.
+   Tablet / desktop: fill the whole screen. The side rail is position: fixed, so it always reaches
+   the real bottom edge, but the frame was sized with 100vh, which some tablet browsers report
+   shorter than the visible screen. Pinning the shell to the screen edges the same way as the rail
+   makes the frame and the rail end together. The top and bottom gaps are 10px (were 28px).
    ========================================================================== */
 @media (min-width: 641px) {
     body {
-        min-height: 100vh;
-        min-height: 100dvh;
+        overflow: hidden;
     }
 
     .dashboard-shell {
-        min-height: 100vh;
-        min-height: 100dvh;
+        position: fixed;
+        inset: 0;
+        min-height: 0;
         padding-top: 10px;
         padding-bottom: 10px;
     }
 
     .dashboard-stage {
-        min-height: calc(100vh - 20px);
-        min-height: calc(100dvh - 20px);
+        height: 100%;
+        min-height: 0;
     }
 
     .side-nav {
