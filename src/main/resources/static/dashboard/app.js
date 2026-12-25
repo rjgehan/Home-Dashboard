@@ -1196,7 +1196,7 @@
             return { viewBox: `0 0 ${width} ${height}`, markup: "" };
         }
 
-        const labelStep = hourly.length > 12 ? 3 : 1;
+        const labelStep = hourly.length > 12 ? 3 : (width < 420 ? 2 : 1);
         // Hours with a real chance of rain get a raindrop in their own row between the curve and
         // the hour labels. The row only takes space when there is something to put in it.
         const showDrop = (i) => i % labelStep === 0 && hourly[i].precipChance >= 20;
