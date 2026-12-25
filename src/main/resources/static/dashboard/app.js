@@ -11,6 +11,7 @@
     const ICONS = {
         home: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h5v-6h2v6h5v-9.5"/>',
         weather: '<circle cx="12" cy="9" r="3.4"/><path d="M12 2.8v1.8M12 13.6v1.8M5.5 9h1.8M16.7 9h1.8M7.4 4.4l1.3 1.3M15.6 4.4l-1.3 1.3M7.4 13.6l1.3-1.3M15.6 13.6l-1.3-1.3"/><path d="M6.5 21a3.6 3.6 0 0 1 .4-7.2 4.6 4.6 0 0 1 8.7 1.4A3.1 3.1 0 0 1 15.2 21Z"/>',
+        drop: '<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/>',
         lights: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.2 11.1c.6.5 1 1.2 1 2h4.4c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
         security: '<path d="M12 3l7 3v5c0 5-3.4 7.8-7 9-3.6-1.2-7-4-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4.5"/>',
         media: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.3v7.4l6-3.7Z"/>',
@@ -83,7 +84,21 @@
                     </div>
                 </button>`;
         }).join("");
-        const toggles = (dash.lightToggles || []).map((toggle) => `
+        // A toggle with `buttons` is one card with several on/off buttons (e.g. Den: Tree, Clauses).
+        const toggles = (dash.lightToggles || []).map((toggle) => toggle.buttons ? `
+            <div class="card fan-card">
+                <div class="card-head">
+                    <h3>${escapeHtml(toggle.name)}</h3>
+                    <span class="icon-badge">${icon("lights")}</span>
+                </div>
+                <div class="fan-card-status">
+                    ${toggle.buttons.map((b) => `
+                    <button type="button" class="chip-btn" data-light-toggle="${escapeHtml(b.key)}" aria-pressed="false">
+                        <span class="fan-status-chip" data-toggle-chip data-toggle-label="${escapeHtml(b.name)}">${icon("lights")}<span>${escapeHtml(b.name)} Off</span></span>
+                        <span class="fence-status-note" data-toggle-note hidden></span>
+                    </button>`).join("")}
+                </div>
+            </div>` : `
             <button type="button" class="card fan-card fence-card" data-light-toggle="${escapeHtml(toggle.key)}" aria-pressed="false">
                 <div class="card-head">
                     <h3>${escapeHtml(toggle.name)}</h3>
@@ -110,8 +125,10 @@
     }
 
     const THEMES = [
-        ["dusk", "Dusk"], ["sunrise", "Sunrise"], ["midday", "Midday"], ["sunset", "Sunset"],
-        ["night", "Night"], ["autumn", "Autumn"], ["holiday", "Holiday"], ["winter", "Winter"],
+        ["auto", "Automatic", "Picks the theme for the time of year (dates are in config.js)"],
+        ["dusk", "Dusk"], ["night", "Night"],
+        ["christmas", "Christmas"], ["halloween", "Halloween"], ["fireworks", "4th of July"], ["valentine", "Valentine's"],
+        ["autumn", "Autumn"], ["spring", "Spring"], ["summer", "Summer Night"], ["newyear", "New Year's"],
         ["live", "Live", "Colors shift automatically through the day"],
     ];
 
@@ -121,8 +138,10 @@
             return;
         }
         grid.innerHTML = THEMES.map(([key, label, title]) => `
-            <button type="button" class="theme-swatch${key === "dusk" ? " is-selected" : ""}" data-theme-choice="${key}"${title ? ` title="${escapeHtml(title)}"` : ""}>
-                <span class="swatch-preview" data-theme="${key}" style="background:linear-gradient(135deg,var(--bg-a),var(--bg-c) 55%,var(--sand))"></span>
+            <button type="button" class="theme-swatch${key === "auto" ? " is-selected" : ""}" data-theme-choice="${key}"${title ? ` title="${escapeHtml(title)}"` : ""}>
+                <span class="swatch-preview" data-theme="${key}" style="background:${key === "auto"
+                    ? "linear-gradient(90deg,#0f4f72,#3d1020,#ff8a1f,#ff4b5c,#ff6fa3,#2a6f55,#ffd24a)"
+                    : "linear-gradient(135deg,var(--bg-a),var(--bg-c) 55%,var(--sand))"}"></span>
                 <span class="swatch-name">${label}<span class="swatch-check">${icon("check")}</span></span>
             </button>`).join("");
     }
@@ -661,12 +680,110 @@
         }
     }
 
-    function applyTheme(theme, persist) {
+    /* ---- Time of day for the seasonal themes: every theme except Live dims and warms through the day ---- */
+    // [minute of day, brightness]: full colour around midday, down to about a third in the small hours.
+    const SHADE_STOPS = [
+        [120, 0.34], [330, 0.5], [450, 0.85], [720, 1], [1020, 0.95], [1110, 0.88], [1200, 0.82], [1290, 0.62], [1380, 0.44],
+    ];
+    const SHADE_DIM_ONLY = ["ink", "muted", "accent", "accent-soft", "sand", "line"];
+
+    function parseColor(text) {
+        const s = text.trim();
+        let m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (m) {
+            const h = m[1].length === 3 ? m[1].split("").map((c) => c + c).join("") : m[1];
+            return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), 1];
+        }
+        m = s.match(/^rgba?\(([^)]+)\)$/i);
+        if (m) {
+            const p = m[1].split(",").map((v) => parseFloat(v));
+            return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+        }
+        return null;
+    }
+
+    function shadeBrightness(minutes) {
+        const n = SHADE_STOPS.length;
+        for (let i = 0; i < n; i++) {
+            const [t0, b0] = SHADE_STOPS[i];
+            const [t1, b1] = SHADE_STOPS[(i + 1) % n];
+            const end = i + 1 < n ? t1 : t1 + 1440;
+            const m = minutes >= t0 ? minutes : minutes + 1440;
+            if (m >= t0 && m < end) {
+                return lerp(b0, b1, (m - t0) / (end - t0));
+            }
+        }
+        return 1;
+    }
+
+    // Warm cast around sunrise (~07:00) and sunset (~19:30), 0 to 1.
+    function shadeWarmth(minutes) {
+        return Math.max(0, 1 - Math.abs(minutes - 420) / 90, 1 - Math.abs(minutes - 1170) / 90);
+    }
+
+    function applyShade() {
+        const root = document.documentElement;
+        LIVE_VAR_NAMES.forEach((name) => root.style.removeProperty(`--${name}`));
+        const now = new Date();
+        const minutes = now.getHours() * 60 + now.getMinutes();
+        const b = shadeBrightness(minutes);
+        const warm = shadeWarmth(minutes);
+        const cs = getComputedStyle(root);
+        LIVE_VAR_NAMES.forEach((name) => {
+            const base = parseColor(cs.getPropertyValue(`--${name}`));
+            if (!base || name === "accent-ink") {
+                return;
+            }
+            let k = b;
+            if (name === "ink") k = 0.8 + 0.2 * b;
+            else if (name === "muted") k = 0.72 + 0.28 * b;
+            else if (name === "accent" || name === "accent-soft") k = 0.55 + 0.45 * b;
+            else if (name === "sand") k = 0.5 + 0.5 * b;
+            else if (name === "line") k = 0.6 + 0.4 * b;
+            const tint = SHADE_DIM_ONLY.includes(name) ? 0 : warm;
+            const mixed = [
+                Math.min(255, base[0] * k * (1 + 0.08 * tint)),
+                base[1] * k,
+                base[2] * k * (1 - 0.1 * tint),
+                base[3],
+            ];
+            root.style.setProperty(`--${name}`, formatLiveColor(mixed));
+        });
+        // Decorations fade with the light.
+        root.style.setProperty("--fx-opacity", (0.35 + 0.65 * b).toFixed(3));
+    }
+
+    /* ---- Which theme "Automatic" picks today ---- */
+    function scheduledTheme(date) {
+        const md = (date.getMonth() + 1) * 100 + date.getDate();
+        const toNumber = (text) => {
+            const [m, d] = text.split("-").map(Number);
+            return m * 100 + d;
+        };
+        for (const rule of dash.themeSchedule || []) {
+            const from = toNumber(rule.from);
+            const to = toNumber(rule.to);
+            const inside = from <= to ? md >= from && md <= to : md >= from || md <= to;
+            if (inside) {
+                return rule.theme;
+            }
+        }
+        return dash.defaultTheme || "dusk";
+    }
+
+    let themeChoice = "auto";
+    let effectiveTheme = null;
+
+    function applyTheme(choice, persist) {
+        themeChoice = choice;
+        const theme = choice === "auto" ? scheduledTheme(new Date()) : choice;
+        effectiveTheme = theme;
+
         if (liveThemeTimer) {
             clearInterval(liveThemeTimer);
             liveThemeTimer = null;
-            clearLiveTheme();
         }
+        clearLiveTheme();
 
         if (theme === "dusk") {
             document.documentElement.removeAttribute("data-theme");
@@ -674,25 +791,63 @@
             document.documentElement.setAttribute("data-theme", theme);
         }
 
+        if (window.ThemeFx) {
+            window.ThemeFx.apply(theme);
+        }
+
         if (theme === "live") {
+            document.documentElement.style.removeProperty("--fx-opacity");
             applyLiveTheme();
             liveThemeTimer = setInterval(applyLiveTheme, 12000);
+        } else {
+            applyShade();
         }
 
-        swatches.forEach((swatch) => swatch.classList.toggle("is-selected", swatch.dataset.themeChoice === theme));
+        swatches.forEach((swatch) => swatch.classList.toggle("is-selected", swatch.dataset.themeChoice === choice));
         if (persist) {
-            writeStorage(THEME_KEY, theme);
+            writeStorage(THEME_KEY, choice);
         }
     }
+
+    /* ---- Decoration toggles (remembered on this device, whatever the theme) ---- */
+    const FX_OPTIONS = { particles: "fx-no-particles", garland: "fx-no-garland", border: "fx-no-border" };
+
+    function applyFxOptions() {
+        Object.keys(FX_OPTIONS).forEach((name) => {
+            const on = readStorage(`dashboard-fx-${name}`) !== "off";
+            document.documentElement.classList.toggle(FX_OPTIONS[name], !on);
+            document.querySelectorAll(`[data-fx-toggle="${name}"]`).forEach((btn) => btn.setAttribute("aria-checked", String(on)));
+            if (name === "particles" && window.ThemeFx) {
+                window.ThemeFx.setParticles(on);
+            }
+        });
+    }
+
+    document.querySelectorAll("[data-fx-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const key = `dashboard-fx-${btn.dataset.fxToggle}`;
+            writeStorage(key, readStorage(key) === "off" ? "on" : "off");
+            applyFxOptions();
+        });
+    });
+
+    applyFxOptions();
 
     const savedTheme = readStorage(THEME_KEY);
-    if (savedTheme && THEMES.some(([key]) => key === savedTheme)) {
-        applyTheme(savedTheme, false);
-    }
+    applyTheme(savedTheme && THEMES.some(([key]) => key === savedTheme) ? savedTheme : "auto", false);
 
     swatches.forEach((swatch) => {
         swatch.addEventListener("click", () => applyTheme(swatch.dataset.themeChoice, true));
     });
+
+    // The dashboard runs all day: keep the shade current, and let Automatic roll over at midnight.
+    setInterval(() => {
+        if (themeChoice === "auto" && scheduledTheme(new Date()) !== effectiveTheme) {
+            applyTheme("auto", false);
+        } else if (effectiveTheme !== "live") {
+            applyShade();
+        }
+    }, 60 * 1000);
 
     /* ---- Sliders with live value readout ---- */
     document.querySelectorAll("[data-slider]").forEach((slider) => {
@@ -983,7 +1138,8 @@
         const chip = btn.querySelector("[data-toggle-chip]");
         if (chip) {
             chip.classList.toggle("is-on", on);
-            chip.querySelector("span").textContent = on ? "On" : "Off";
+            const label = chip.dataset.toggleLabel;
+            chip.querySelector("span").textContent = `${label ? `${label} ` : ""}${on ? "On" : "Off"}`;
         }
         const note = btn.querySelector("[data-toggle-note]");
         if (note) {
@@ -992,8 +1148,27 @@
         }
     }
 
+    // Soil moisture next to the clock on Home; hidden while the sensor is unavailable.
+    async function loadPlant() {
+        const el = document.querySelector("[data-plant]");
+        if (!el) {
+            return;
+        }
+        const [moisture, battery] = await getStates(["plantMoisture", "plantBattery"]);
+        const ok = isAvailable(moisture) && !Number.isNaN(Number(moisture.state));
+        el.hidden = !ok;
+        if (!ok) {
+            return;
+        }
+        el.querySelector("[data-plant-value]").textContent = `${Math.round(Number(moisture.state))}%`;
+        el.querySelector("[data-plant-battery]").textContent =
+            isAvailable(battery) && !Number.isNaN(Number(battery.state)) ? `Battery ${Math.round(Number(battery.state))}%` : "";
+    }
+    loadPlant();
+    setInterval(loadPlant, 60 * 1000);
+
     async function loadToggleStates() {
-        const keys = (dash.lightToggles || []).map((t) => t.key);
+        const keys = (dash.lightToggles || []).flatMap((t) => (t.buttons || [t]).map((b) => b.key));
         const states = await getStates(keys);
         keys.forEach((key, i) => syncToggleCard(key, states[i] && states[i].state === "on", isAvailable(states[i])));
     }
@@ -1176,7 +1351,7 @@
             return { viewBox: `0 0 ${width} ${height}`, markup: "" };
         }
 
-        const labelStep = hourly.length > 12 ? 3 : 1;
+        const labelStep = hourly.length > 12 ? 3 : (width < 420 ? 2 : 1);
         // Hours with a real chance of rain get a raindrop in their own row between the curve and
         // the hour labels. The row only takes space when there is something to put in it.
         const showDrop = (i) => i % labelStep === 0 && hourly[i].precipChance >= 20;
@@ -2744,6 +2919,18 @@
     }
 
     setInterval(updateDim, DIM_CHECK_MS);
+
+    // At night everything that moves stops: CSS animations run out, the particles are cleared.
+    function updateNight() {
+        const night = isNightTime();
+        document.documentElement.classList.toggle("is-night", night);
+        if (window.ThemeFx) {
+            window.ThemeFx.setNight(night);
+        }
+    }
+
+    updateNight();
+    setInterval(updateNight, 30 * 1000);
 
     /* ---- Idle timeout: return to Home after 5 minutes with no interaction ---- */
     const IDLE_TIMEOUT_MS = 5 * 60 * 1000;

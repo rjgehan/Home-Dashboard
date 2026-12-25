@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="themes.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   </head>
   <body>
@@ -17,7 +18,12 @@
         <!-- ================================================================ Home -->
         <section class="dashboard-page is-active home-page" data-page="home">
           <div class="home-hero">
-            <div class="home-clock" data-clock>--:--</div>
+            <div class="home-clock-row">
+              <div class="home-clock" data-clock>--:--</div>
+              <div class="plant-chip" data-plant hidden title="Kitchen plant soil moisture">
+                <i data-icon="drop"></i><span data-plant-value>--</span><small data-plant-battery></small>
+              </div>
+            </div>
             <p class="home-date" data-date>&nbsp;</p>
           </div>
 
@@ -127,13 +133,6 @@
 
         <!-- ================================================================ Lights -->
         <section class="dashboard-page" data-page="lights">
-          <div class="page-head">
-            <div>
-              <p class="eyebrow">Lights &amp; Fans</p>
-              <h1>Lights &amp; Fans</h1>
-            </div>
-            <span class="page-sub">Connected via Home Assistant</span>
-          </div>
           <div class="tile-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))" data-lights-grid></div>
         </section>
 
@@ -346,12 +345,19 @@
 
         <!-- ================================================================ Theme -->
         <section class="dashboard-page" data-page="theme">
-          <div class="page-head">
-            <div>
-              <p class="eyebrow">Appearance</p>
-              <h1>Theme</h1>
+          <div class="page-head theme-head">
+            <h1>Theme</h1>
+            <div class="fx-toggles">
+              <button type="button" class="fx-toggle" role="switch" aria-checked="true" data-fx-toggle="particles" title="Snow, confetti, fireflies, fog and the other things that drift across the screen">
+                <span class="fx-switch"></span><span>Effects</span>
+              </button>
+              <button type="button" class="fx-toggle" role="switch" aria-checked="true" data-fx-toggle="garland" title="The string of lights, bunting or leaves along the top, and the ornaments in the bottom corners">
+                <span class="fx-switch"></span><span>Lights &amp; garland</span>
+              </button>
+              <button type="button" class="fx-toggle" role="switch" aria-checked="true" data-fx-toggle="border" title="The striped frame round the screen, and the decorations on the cards">
+                <span class="fx-switch"></span><span>Border</span>
+              </button>
             </div>
-            <span class="page-sub">Pick a mood &middot; saved on this device</span>
           </div>
           <div class="card">
             <div class="card-head"><h3>Choose a theme</h3></div>
@@ -390,6 +396,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="config.js"></script>
+    <script src="themefx.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

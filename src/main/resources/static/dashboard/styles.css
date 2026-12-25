@@ -46,60 +46,6 @@
     --bg-d: #0a2d4c;
 }
 
-[data-theme="sunrise"] {
-    --ink: #fff6ef;
-    --muted: #e4c3bd;
-    --line: rgba(255, 200, 170, 0.22);
-    --surface: rgba(45, 24, 42, 0.82);
-    --surface-strong: rgba(69, 33, 58, 0.94);
-    --surface-soft: rgba(45, 24, 42, 0.58);
-    --page: #2b1a2f;
-    --accent: #ff9d6c;
-    --accent-ink: #341407;
-    --accent-soft: rgba(255, 157, 108, 0.18);
-    --sand: #f6d9a0;
-    --bg-a: #241033;
-    --bg-b: #5b2c4c;
-    --bg-c: #d8794f;
-    --bg-d: #7a3450;
-}
-
-[data-theme="midday"] {
-    --ink: #f2fffb;
-    --muted: #a9dfd6;
-    --line: rgba(150, 235, 220, 0.22);
-    --surface: rgba(4, 40, 42, 0.82);
-    --surface-strong: rgba(7, 62, 62, 0.94);
-    --surface-soft: rgba(6, 46, 47, 0.58);
-    --page: #053234;
-    --accent: #38dfc4;
-    --accent-ink: #033330;
-    --accent-soft: rgba(56, 223, 196, 0.18);
-    --sand: #f3e0a0;
-    --bg-a: #043538;
-    --bg-b: #0a5a52;
-    --bg-c: #17a08c;
-    --bg-d: #0b6b62;
-}
-
-[data-theme="sunset"] {
-    --ink: #fff3ec;
-    --muted: #e0b9a8;
-    --line: rgba(255, 178, 130, 0.2);
-    --surface: rgba(38, 18, 30, 0.82);
-    --surface-strong: rgba(63, 27, 40, 0.94);
-    --surface-soft: rgba(38, 18, 30, 0.58);
-    --page: #24131f;
-    --accent: #ff8a5c;
-    --accent-ink: #2f1206;
-    --accent-soft: rgba(255, 138, 92, 0.18);
-    --sand: #f2b25a;
-    --bg-a: #1c1030;
-    --bg-b: #4a1f3d;
-    --bg-c: #b3502f;
-    --bg-d: #5c2440;
-}
-
 [data-theme="night"] {
     --ink: #f1ede4;
     --muted: #9a9488;
@@ -116,60 +62,6 @@
     --bg-b: #100d16;
     --bg-c: #1c1712;
     --bg-d: #0b0a10;
-}
-
-[data-theme="autumn"] {
-    --ink: #fbf1e6;
-    --muted: #d3ac8d;
-    --line: rgba(226, 150, 90, 0.2);
-    --surface: rgba(36, 20, 12, 0.84);
-    --surface-strong: rgba(58, 31, 16, 0.94);
-    --surface-soft: rgba(36, 20, 12, 0.58);
-    --page: #22140b;
-    --accent: #e2793f;
-    --accent-ink: #2c1204;
-    --accent-soft: rgba(226, 121, 63, 0.18);
-    --sand: #c98a4d;
-    --bg-a: #1c1109;
-    --bg-b: #4a2413;
-    --bg-c: #8a4420;
-    --bg-d: #3a1c10;
-}
-
-[data-theme="holiday"] {
-    --ink: #f4fff4;
-    --muted: #a9c9ad;
-    --line: rgba(224, 90, 90, 0.2);
-    --surface: rgba(7, 30, 20, 0.84);
-    --surface-strong: rgba(11, 48, 30, 0.94);
-    --surface-soft: rgba(7, 30, 20, 0.58);
-    --page: #071f14;
-    --accent: #e5484d;
-    --accent-ink: #2c0708;
-    --accent-soft: rgba(229, 72, 77, 0.18);
-    --sand: #d9b25c;
-    --bg-a: #051912;
-    --bg-b: #0c3a24;
-    --bg-c: #145c34;
-    --bg-d: #0a2e1c;
-}
-
-[data-theme="winter"] {
-    --ink: #eef8ff;
-    --muted: #9fc0d4;
-    --line: rgba(180, 225, 250, 0.22);
-    --surface: rgba(10, 26, 38, 0.84);
-    --surface-strong: rgba(16, 42, 58, 0.94);
-    --surface-soft: rgba(10, 30, 42, 0.58);
-    --page: #071620;
-    --accent: #bfe8ff;
-    --accent-ink: #0a2634;
-    --accent-soft: rgba(191, 232, 255, 0.18);
-    --sand: #d7ecf5;
-    --bg-a: #061520;
-    --bg-b: #0e2c3d;
-    --bg-c: #1c4f63;
-    --bg-d: #0b2432;
 }
 
 /* ==========================================================================
@@ -778,6 +670,40 @@ input[type="range"]::-moz-range-thumb {
     justify-content: space-between;
     gap: 24px;
     flex-wrap: wrap;
+}
+
+.home-clock-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.plant-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    font-weight: 700;
+}
+
+.plant-chip[hidden] {
+    display: none;
+}
+
+.plant-chip svg {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+.plant-chip small {
+    font-size: 0.6em;
+    font-weight: 600;
+    opacity: 0.75;
 }
 
 .home-clock {
@@ -3816,4 +3742,217 @@ button.meal-item:hover {
 /* Four cameras: a 2 x 2 grid rather than Beach's 3 x 2 with a hole in it. */
 .camera-grid.is-quad {
     grid-template-columns: repeat(2, 1fr);
+}
+
+/* ==========================================================================
+   Phones (portrait): bottom tab bar, full-width pages that scroll with the browser.
+   Tablets keep the side rail and framed layout above.
+   ========================================================================== */
+@media (max-width: 640px) {
+    .dashboard-shell {
+        padding: 0 0 calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .dashboard-stage {
+        min-height: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+
+    .dashboard-page,
+    .dashboard-page.is-active {
+        position: static;
+        overflow: visible;
+        padding: 16px 14px;
+        gap: 12px;
+        transform: none;
+    }
+
+    .dashboard-page:not(.is-active) {
+        display: none;
+    }
+
+    .side-nav {
+        top: auto;
+        right: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        left: 8px;
+        width: auto;
+        padding: 6px;
+        border-radius: 20px;
+        flex-direction: row;
+    }
+
+    .nav-rail {
+        flex-direction: row;
+        gap: 2px;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .nav-indicator {
+        display: none;
+    }
+
+    .nav-item {
+        flex: 1 1 0;
+        min-width: 36px;
+        padding: 6px 0;
+        width: auto;
+        min-height: 48px;
+    }
+
+    .nav-item.is-active {
+        background: var(--accent);
+    }
+
+    .home-clock-row {
+        gap: 12px;
+        flex-wrap: nowrap;
+    }
+
+    .plant-chip {
+        padding: 6px 12px;
+        font-size: 1.05rem;
+    }
+
+    .home-date {
+        margin-top: 2px;
+    }
+
+    .hero-weather-card {
+        padding: 18px 14px;
+    }
+
+    .home-agenda-card {
+        height: auto;
+        min-height: 180px;
+    }
+
+    .wx-chart-card {
+        padding: 10px 12px 8px;
+    }
+
+    .tile-grid[data-lights-grid] {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px;
+    }
+
+    .tile-grid[data-lights-grid] .fan-card {
+        padding: 14px 12px;
+        gap: 10px;
+    }
+
+    .tile-grid[data-lights-grid] .card-head h3 {
+        font-size: 0.95rem;
+    }
+
+    .tile-grid[data-lights-grid] .fan-card:has(.fan-status-chip + .fan-status-chip) {
+        grid-column: 1 / -1;
+    }
+
+    /* Weather: one column, the radar gets a fixed height now that the page scrolls. */
+    .wx-layout {
+        grid-template-columns: minmax(0, 1fr);
+        flex: none;
+    }
+
+    .wx-sidebar > * {
+        flex: none;
+    }
+
+    .wx-radar-card {
+        flex: none;
+        padding: 12px;
+    }
+
+    .radar-wrap {
+        flex: none;
+        height: 300px;
+    }
+}
+
+/* ==========================================================================
+   Tablet / desktop: fill the whole screen. The side rail is position: fixed, so it always reaches
+   the real bottom edge, but the frame was sized with 100vh, which some tablet browsers report
+   shorter than the visible screen. Pinning the shell to the screen edges the same way as the rail
+   makes the frame and the rail end together. The top and bottom gaps are 10px (were 28px).
+   ========================================================================== */
+@media (min-width: 641px) {
+    body {
+        overflow: hidden;
+    }
+
+    .dashboard-shell {
+        position: fixed;
+        inset: 0;
+        min-height: 0;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .dashboard-stage {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .side-nav {
+        top: 10px;
+        bottom: 10px;
+    }
+}
+
+/* Lights & Fans has more cards than fit on a tablet screen, so this page scrolls. */
+.dashboard-page[data-page="lights"] {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-page[data-page="lights"] .tile-grid {
+    align-content: start;
+    flex: none;
+}
+
+/* Several on/off buttons inside one card (Den: Tree, Clauses). */
+.chip-btn {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    border-radius: 10px;
+    color: inherit;
+    background: none;
+    box-shadow: none;
+}
+
+.chip-btn:disabled {
+    opacity: 0.55;
+}
+
+.chip-btn .fan-status-chip {
+    width: 100%;
+}
+
+.chip-btn .fence-status-note {
+    display: block;
+    text-align: center;
+}
+
+/* Tablet / desktop: the Home forecast graph takes up the space left below the weather cards. */
+@media (min-width: 641px) {
+    .home-page .wx-chart-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 170px;
+    }
+
+    .home-page .wx-chart {
+        flex: 1;
+        height: auto;
+        min-height: 150px;
+    }
 }

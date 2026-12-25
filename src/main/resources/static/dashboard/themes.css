@@ -1,0 +1,567 @@
+/* ==========================================================================
+   Holiday and seasonal themes: colour tokens, the decorative frame, and the styles for what
+   themefx.js draws. Every rule is scoped to a [data-theme] or html[data-fx], so Dusk, Night and
+   Live are untouched.
+   ========================================================================== */
+
+/* ---- Colour tokens ---- */
+[data-theme="christmas"] {
+    --ink: #fff8ee; --muted: #cfe0cc; --line: rgba(255, 214, 150, 0.24);
+    --surface: rgba(7, 34, 24, 0.84); --surface-strong: rgba(11, 54, 36, 0.95); --surface-soft: rgba(7, 34, 24, 0.62);
+    --page: #06241a; --accent: #ff5b66; --accent-ink: #2a0609; --accent-soft: rgba(255, 91, 102, 0.2); --sand: #ffd36b;
+    --bg-a: #04150e; --bg-b: #0a3523; --bg-c: #3d1020; --bg-d: #0a2e1c;
+    --frame-bg: repeating-linear-gradient(135deg, #d81e32 0 10px, #fafafa 10px 20px); --frame-tile: 28.3px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #d81e32 0 9px, #f4577a 9px 18px);
+    --glow-a: rgba(255, 71, 87, 0.16); --glow-b: rgba(255, 207, 74, 0.13); --glow-c: rgba(61, 220, 132, 0.14);
+}
+
+[data-theme="halloween"] {
+    --ink: #fff3e6; --muted: #cdb9dc; --line: rgba(255, 138, 31, 0.3);
+    --surface: rgba(22, 9, 34, 0.85); --surface-strong: rgba(36, 16, 52, 0.95); --surface-soft: rgba(22, 9, 34, 0.62);
+    --page: #12081c; --accent: #ff8a1f; --accent-ink: #1d0a00; --accent-soft: rgba(255, 138, 31, 0.2); --sand: #ffb347;
+    --bg-a: #0b0412; --bg-b: #2a0f3d; --bg-c: #55200a; --bg-d: #170a22;
+    --frame-bg: repeating-linear-gradient(135deg, #ff8a1f 0 10px, #1a0b26 10px 20px); --frame-tile: 28.3px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #ff8a1f 0 9px, #b85a0c 9px 18px); --nav-active-ink: #1d0a00;
+    --glow-a: rgba(255, 138, 31, 0.16); --glow-b: rgba(165, 105, 255, 0.15); --glow-c: rgba(139, 255, 58, 0.09);
+    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23e6d8f5' stroke-width='1.1' opacity='.75'%3E%3Cpath d='M0 0 L40 0 M0 0 L38 14 M0 0 L28 28 M0 0 L14 38 M0 0 L0 40'/%3E%3Cpath d='M10 0 Q8 8 0 10 M20 0 Q16 16 0 20 M30 0 Q24 24 0 30 M38 0 Q30 30 0 38'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="fireworks"] {
+    --ink: #ffffff; --muted: #c4cdf0; --line: rgba(150, 170, 255, 0.28);
+    --surface: rgba(6, 12, 40, 0.85); --surface-strong: rgba(10, 22, 70, 0.95); --surface-soft: rgba(6, 12, 40, 0.62);
+    --page: #060c28; --accent: #ff4b5c; --accent-ink: #2a0408; --accent-soft: rgba(255, 75, 92, 0.2); --sand: #ffe9a8;
+    --bg-a: #040824; --bg-b: #0b1b55; --bg-c: #3b0d22; --bg-d: #08133a;
+    --frame-bg: repeating-linear-gradient(135deg, #e5283c 0 10px, #fff 10px 20px, #2c4fb8 20px 30px); --frame-tile: 42.43px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #e5283c 0 9px, #fff 9px 13px, #2c4fb8 13px 22px);
+    --glow-a: rgba(255, 75, 92, 0.16); --glow-b: rgba(255, 255, 255, 0.08); --glow-c: rgba(74, 125, 255, 0.18);
+}
+
+[data-theme="valentine"] {
+    --ink: #fff0f3; --muted: #e8c0c8; --line: rgba(230, 100, 120, 0.3);
+    --surface: rgba(38, 8, 18, 0.85); --surface-strong: rgba(62, 12, 28, 0.95); --surface-soft: rgba(38, 8, 18, 0.6);
+    --page: #220710; --accent: #e8485f; --accent-ink: #2d0510; --accent-soft: rgba(232, 72, 95, 0.2); --sand: #f2b8a8;
+    --bg-a: #170509; --bg-b: #440d1d; --bg-c: #741a30; --bg-d: #2a0a15;
+    --frame-bg: repeating-linear-gradient(135deg, #c1243d 0 10px, #f3e2d6 10px 20px); --frame-tile: 28.3px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #c1243d 0 9px, #e8485f 9px 18px);
+    --glow-a: rgba(220, 50, 70, 0.2); --glow-b: rgba(242, 184, 168, 0.1); --glow-c: rgba(160, 30, 55, 0.2);
+    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 26 C2 15 6 4 15 11 C24 4 28 15 15 26 Z' fill='%23c1243d' stroke='%23f3e2d6' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+[data-theme="autumn"] {
+    --ink: #fff4e6; --muted: #e3c7a6; --line: rgba(255, 170, 80, 0.28);
+    --surface: rgba(32, 15, 6, 0.85); --surface-strong: rgba(54, 26, 10, 0.95); --surface-soft: rgba(32, 15, 6, 0.62);
+    --page: #1c0d05; --accent: #ff9a3c; --accent-ink: #2a1100; --accent-soft: rgba(255, 154, 60, 0.2); --sand: #f2b632;
+    --bg-a: #170b04; --bg-b: #4a2108; --bg-c: #7a3a12; --bg-d: #2a1308;
+    --frame-bg: repeating-linear-gradient(135deg, #d9481c 0 10px, #f2b632 10px 20px, #8a3a12 20px 30px); --frame-tile: 42.43px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #d9481c 0 9px, #f2b632 9px 18px); --nav-active-ink: #2a1100;
+    --glow-a: rgba(255, 140, 42, 0.18); --glow-b: rgba(242, 182, 50, 0.12); --glow-c: rgba(217, 72, 28, 0.15);
+    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 2 C27 8 27 22 15 28 C3 22 3 8 15 2 Z' fill='%23e8651c' stroke='%23ffd08a' stroke-width='1.2'/%3E%3Cpath d='M15 4 L15 27' stroke='%23ffd08a' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+[data-theme="spring"] {
+    --ink: #f4fff8; --muted: #c3e3d0; --line: rgba(170, 230, 190, 0.3);
+    --surface: rgba(8, 36, 30, 0.84); --surface-strong: rgba(14, 60, 50, 0.95); --surface-soft: rgba(8, 36, 30, 0.6);
+    --page: #0b2420; --accent: #86e0a3; --accent-ink: #08301a; --accent-soft: rgba(134, 224, 163, 0.2); --sand: #ffe28a;
+    --bg-a: #0b1f1e; --bg-b: #14463f; --bg-c: #2a6f55; --bg-d: #12392f;
+    --frame-bg: repeating-linear-gradient(135deg, #86e0a3 0 10px, #fff3c4 10px 20px, #ffd23f 20px 30px); --frame-tile: 42.43px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #86e0a3 0 9px, #5fc987 9px 18px); --nav-active-ink: #08301a;
+    --glow-a: rgba(134, 224, 163, 0.17); --glow-b: rgba(255, 226, 138, 0.12); --glow-c: rgba(110, 193, 255, 0.14);
+    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23ffffff' stroke='%23d6e8c0' stroke-width='1'%3E%3Ccircle cx='15' cy='7' r='5.5'/%3E%3Ccircle cx='22.6' cy='12.5' r='5.5'/%3E%3Ccircle cx='19.7' cy='21.5' r='5.5'/%3E%3Ccircle cx='10.3' cy='21.5' r='5.5'/%3E%3Ccircle cx='7.4' cy='12.5' r='5.5'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='4' fill='%23ffb703'/%3E%3C/svg%3E");
+}
+
+[data-theme="summer"] {
+    --ink: #fffdf2; --muted: #bfe0dc; --line: rgba(255, 207, 74, 0.26);
+    --surface: rgba(6, 26, 40, 0.84); --surface-strong: rgba(10, 44, 62, 0.95); --surface-soft: rgba(6, 26, 40, 0.6);
+    --page: #07192b; --accent: #ffcf4a; --accent-ink: #2b1f00; --accent-soft: rgba(255, 207, 74, 0.2); --sand: #ffe08a;
+    --bg-a: #06162a; --bg-b: #0d3b4f; --bg-c: #2f6a5e; --bg-d: #0a2a3a;
+    --frame-bg: repeating-linear-gradient(135deg, #ffcf4a 0 10px, #2fb6b0 10px 20px); --frame-tile: 28.3px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #ffcf4a 0 9px, #ffb02e 9px 18px); --nav-active-ink: #2b1f00;
+    --glow-a: rgba(255, 207, 74, 0.14); --glow-b: rgba(47, 182, 176, 0.14); --glow-c: rgba(255, 138, 61, 0.12);
+}
+
+[data-theme="newyear"] {
+    --ink: #fffaf0; --muted: #d8d2bd; --line: rgba(255, 210, 74, 0.28);
+    --surface: rgba(10, 10, 16, 0.86); --surface-strong: rgba(22, 22, 34, 0.95); --surface-soft: rgba(10, 10, 16, 0.62);
+    --page: #08080d; --accent: #ffd24a; --accent-ink: #241a00; --accent-soft: rgba(255, 210, 74, 0.18); --sand: #fff2b8;
+    --bg-a: #06060a; --bg-b: #14141f; --bg-c: #2a2410; --bg-d: #0b0b12;
+    --frame-bg: repeating-linear-gradient(135deg, #ffd24a 0 10px, #8a6a10 10px 20px, #fff2b8 20px 30px); --frame-tile: 42.43px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #ffd24a 0 9px, #e0a92a 9px 18px); --nav-active-ink: #241a00;
+    --glow-a: rgba(255, 210, 74, 0.16); --glow-b: rgba(230, 232, 242, 0.1); --glow-c: rgba(95, 160, 255, 0.1);
+}
+
+/* ---- Effect layers ---- */
+.fx-root {
+    display: contents; /* no box: the two layers join the page's stacking order directly */
+}
+
+.fx-bg,
+.fx-fg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fx-bg {
+    z-index: 0;
+}
+
+/* --fx-opacity is set by app.js from the time of day, so the decorations dim with the page. */
+.fx-bg,
+.fx-fg {
+    opacity: var(--fx-opacity, 1);
+}
+
+.fx-fg {
+    z-index: 20;
+}
+
+.fx-canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.fx-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff7d6;
+    box-shadow: 0 0 6px 1px rgba(255, 244, 200, 0.7);
+    opacity: 0.2;
+    animation: fx-star 3s ease-in-out infinite;
+}
+
+@keyframes fx-star {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* ---- Garland ---- */
+.fx-garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+}
+
+.fx-wire {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.fx-socket {
+    fill: #17301f;
+}
+
+.fx-shine {
+    fill: rgba(255, 255, 255, 0.7);
+}
+
+.fx-twinkle {
+    animation: fx-twinkle 2.6s ease-in-out infinite;
+}
+
+.fx-t-b {
+    animation-delay: -0.9s;
+    animation-duration: 3.1s;
+}
+
+.fx-t-c {
+    animation-delay: -1.7s;
+    animation-duration: 2.2s;
+}
+
+@keyframes fx-twinkle {
+    0%, 100% { opacity: 1; }
+    45% { opacity: 0.38; }
+    60% { opacity: 0.95; }
+}
+
+.fx-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: fx-sway 3.4s ease-in-out infinite alternate;
+}
+
+.fx-sway.fx-t-b {
+    animation-duration: 4.1s;
+}
+
+.fx-sway.fx-t-c {
+    animation-duration: 2.9s;
+}
+
+@keyframes fx-sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+.fx-pulse {
+    transform-box: fill-box;
+    transform-origin: 50% 20%;
+    animation: fx-pulse 1.7s ease-in-out infinite;
+}
+
+.fx-pulse.fx-t-b {
+    animation-delay: -0.5s;
+}
+
+.fx-pulse.fx-t-c {
+    animation-delay: -1.1s;
+}
+
+@keyframes fx-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+}
+
+/* ---- Ornaments standing in the page margins ---- */
+.fx-stand {
+    position: absolute;
+    bottom: 2px;
+    width: 44px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.fx-stand svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.fx-stand-left {
+    left: 4px;
+}
+
+/* Sits in the gap between the last card and the nav rail (the shell leaves 128px on the right). */
+.fx-stand-right {
+    right: 132px;
+}
+
+.fx-stand-right.fx-flip svg {
+    transform: scaleX(-1);
+}
+
+.fx-float {
+    bottom: 26px;
+    animation: fx-bob 5s ease-in-out infinite alternate;
+}
+
+.fx-stand-right.fx-float {
+    animation-duration: 6.3s;
+    animation-delay: -2s;
+}
+
+@keyframes fx-bob {
+    from { transform: translateY(6px) rotate(-2deg); }
+    to { transform: translateY(-8px) rotate(2deg); }
+}
+
+.fx-wave {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: fx-wave 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes fx-wave {
+    from { transform: skewY(-4deg) scaleX(1); }
+    to { transform: skewY(4deg) scaleX(0.94); }
+}
+
+.fx-flicker {
+    animation: fx-flicker 1.9s ease-in-out infinite;
+}
+
+@keyframes fx-flicker {
+    0%, 100% { opacity: 1; }
+    30% { opacity: 0.7; }
+    55% { opacity: 0.95; }
+    75% { opacity: 0.6; }
+}
+
+/* ---- Fog (Halloween) ---- */
+.fx-fog {
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    bottom: 0;
+    height: 150px;
+    background:
+        radial-gradient(60% 100% at 30% 100%, rgba(214, 204, 236, 0.3), transparent 70%),
+        radial-gradient(50% 90% at 75% 100%, rgba(214, 204, 236, 0.22), transparent 70%);
+    animation: fx-fog 38s ease-in-out infinite alternate;
+}
+
+.fx-fog-b {
+    height: 110px;
+    opacity: 0.8;
+    animation-duration: 55s;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes fx-fog {
+    from { transform: translateX(-8%); }
+    to { transform: translateX(8%); }
+}
+
+/* ---- Frame: a striped border round the stage and the nav rail ---- */
+html[data-fx] .dashboard-stage::after,
+html[data-fx] .side-nav::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 4px;
+    background: var(--frame-bg);
+    background-size: var(--frame-tile) var(--frame-tile);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: fx-stripes 2.4s linear infinite;
+    opacity: var(--fx-opacity, 1);
+}
+
+@keyframes fx-stripes {
+    to { background-position: var(--frame-tile) 0; }
+}
+
+html[data-fx] .dashboard-stage,
+html[data-fx] .side-nav {
+    border-color: transparent;
+}
+
+html[data-fx] .nav-indicator {
+    background: var(--nav-active-bg);
+}
+
+html[data-fx] .nav-item.is-active {
+    color: var(--nav-active-ink, #fff);
+}
+
+html[data-fx] .nav-item.is-active .nav-icon-badge {
+    background: transparent;
+}
+
+/* Warm glow from the decorations spilling onto the page. */
+html[data-fx] body::before {
+    background:
+        radial-gradient(60% 30% at 20% 0%, var(--glow-a), transparent 70%),
+        radial-gradient(60% 30% at 55% 0%, var(--glow-b), transparent 70%),
+        radial-gradient(60% 30% at 90% 0%, var(--glow-c), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 34%);
+}
+
+/* ---- A small decoration sitting on the top edge of the cards ---- */
+html[data-fx] :is(.home-agenda-card, .wx-chart-card, .fan-card) {
+    position: relative;
+}
+
+html[data-fx] :is(.home-agenda-card, .wx-chart-card, .fan-card)::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: 26px;
+    width: 28px;
+    height: 28px;
+    background: var(--topper-img, none) center / contain no-repeat;
+    pointer-events: none;
+}
+
+html[data-fx="halloween"] :is(.home-agenda-card, .wx-chart-card, .fan-card)::after {
+    top: 0;
+    right: auto;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    opacity: 0.8;
+}
+
+/* ---- Christmas: snow settling on the cards, canes in the margins ---- */
+[data-theme="christmas"] .hero-weather-card,
+[data-theme="christmas"] .home-agenda-card,
+[data-theme="christmas"] .wx-chart-card,
+[data-theme="christmas"] .fan-card {
+    position: relative;
+}
+
+html[data-fx="christmas"] .hero-weather-card::after,
+html[data-fx="christmas"] .home-agenda-card::after,
+html[data-fx="christmas"] .wx-chart-card::after,
+html[data-fx="christmas"] .fan-card::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 18px;
+    right: 18px;
+    width: auto;
+    height: 13px;
+    border-radius: 8px 8px 0 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 7px at 11px 3px, #fff 96%, transparent 100%) 0 0 / 34px 13px repeat-x,
+        radial-gradient(circle 5px at 26px 2px, #f1f7ff 96%, transparent 100%) 0 0 / 34px 10px repeat-x,
+        linear-gradient(#fff, #fff) 0 0 / 100% 5px no-repeat;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* The wave strip at the bottom of Home isn't wintry or festive; the graph gets the room instead. */
+html[data-fx] .beach-footer {
+    display: none;
+}
+
+/* Tablet / desktop: leave room under the garland so it never sits on the clock or the nav. */
+@media (min-width: 641px) {
+    html[data-fx] .dashboard-page {
+        padding-top: 58px;
+    }
+
+    html[data-fx] .side-nav {
+        padding-top: 52px;
+    }
+}
+
+/* ---- Phones: garland, frame and particles only ---- */
+@media (max-width: 640px) {
+    .fx-stand {
+        display: none;
+    }
+
+    /* The sliding indicator is hidden on phones, so the active tab carries the pattern itself. */
+    html[data-fx] .nav-item.is-active {
+        background: var(--nav-active-bg);
+    }
+
+    html[data-fx] .dashboard-page,
+    html[data-fx] .dashboard-page.is-active {
+        padding-top: 36px;
+    }
+
+    html[data-fx] .dashboard-stage::after {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .fx-stand-right {
+        right: 100px;
+    }
+}
+
+/* ---- Night (app.js adds .is-night from midnight to 6am): everything that moves stops. ----
+   Animations are cut to one 1ms run, so each settles on its final frame: bulbs lit, stripes still,
+   fog and ornaments at rest. The canvas particles are cleared by themefx.js and hidden here. */
+html.is-night *,
+html.is-night *::before,
+html.is-night *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+}
+
+html.is-night .fx-canvas {
+    display: none;
+}
+
+/* ---- The three toggles on the Theme page (Effects, Lights & garland, Border) ---- */
+.theme-head {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px 32px;
+}
+
+.fx-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+}
+
+.fx-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    color: var(--ink);
+    background: none;
+    box-shadow: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.fx-switch {
+    position: relative;
+    flex: none;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    transition: background 200ms ease, border-color 200ms ease;
+}
+
+.fx-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform 200ms ease, background 200ms ease;
+}
+
+.fx-toggle[aria-checked="true"] .fx-switch {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.fx-toggle[aria-checked="true"] .fx-switch::after {
+    transform: translateX(20px);
+    background: var(--accent-ink);
+}
+
+/* ---- Toggled off ---- */
+html.fx-no-particles .fx-canvas,
+html.fx-no-particles .fx-fog,
+html.fx-no-particles .fx-star {
+    display: none;
+}
+
+html.fx-no-garland .fx-garland,
+html.fx-no-garland .fx-stand {
+    display: none;
+}
+
+html.fx-no-border[data-fx] .dashboard-stage::after,
+html.fx-no-border[data-fx] .side-nav::after,
+html.fx-no-border[data-fx] :is(.hero-weather-card, .home-agenda-card, .wx-chart-card, .fan-card)::after {
+    display: none;
+}
+
+html.fx-no-border[data-fx] .dashboard-stage,
+html.fx-no-border[data-fx] .side-nav {
+    border-color: var(--line);
+}
+
+/* No garland: give the room back to the content. */
+@media (min-width: 641px) {
+    html[data-fx].fx-no-garland .dashboard-page {
+        padding-top: clamp(22px, 4vw, 44px);
+    }
+
+    html[data-fx].fx-no-garland .side-nav {
+        padding-top: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    html[data-fx].fx-no-garland .dashboard-page,
+    html[data-fx].fx-no-garland .dashboard-page.is-active {
+        padding-top: 16px;
+    }
+}

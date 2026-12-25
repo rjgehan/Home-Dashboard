@@ -32,6 +32,14 @@ window.HA_CONFIG = {
     bigCouchLights: "switch.big_couch_lights",
     tableLights: "switch.table_lights",
     xmasTree: "switch.tree_socket_1",
+    livingRoomTree: "switch.third_reality_inc_3rsp02064z_2",
+    bathroomTree: "switch.third_reality_inc_3rsp02064z",
+    outsideTrees: "switch.third_reality_inc_3rsp02064z_3",
+    denTree: "switch.third_reality_inc_3rdp01072z_left",
+    theClauses: "switch.third_reality_inc_3rdp01072z_right",
+    // Zigbee soil moisture sensor ("Kitchen plant"), shown beside the clock on Home.
+    plantMoisture: "sensor.kitchen_plant_soil_moisture",
+    plantBattery: "sensor.kitchen_plant_battery",
     // Hubspace; "Porch Lights" in the Hubspace app, "Front lights" in Home Assistant.
     porchLights: "switch.front_lights_switch",
     doorbellCamera: "camera.front_door",
@@ -59,8 +67,27 @@ window.HA_CONFIG = {
       { key: "porchLights", name: "Porch Lights" },
       { key: "bigCouchLights", name: "Big Couch" },
       { key: "tableLights", name: "Table Lights" },
-      { key: "xmasTree", name: "Christmas Tree" },
+      { key: "livingRoomTree", name: "Living Room Tree" },
+      { name: "Den", buttons: [{ key: "denTree", name: "Tree" }, { key: "theClauses", name: "Clauses" }] },
+      { key: "bathroomTree", name: "Bathroom Tree" },
+      { key: "outsideTrees", name: "Outside Trees" },
     ],
+
+    // What the "Automatic" theme shows, by date (month-day, inclusive, repeating every year; the first
+    // match wins, and a range that runs past 12-31 wraps into January). Anything not listed gets
+    // defaultTheme.
+    themeSchedule: [
+      { theme: "christmas", from: "12-01", to: "12-26" },
+      { theme: "newyear", from: "12-27", to: "01-03" },
+      { theme: "valentine", from: "02-07", to: "02-15" },
+      { theme: "spring", from: "03-20", to: "06-27" },
+      { theme: "fireworks", from: "06-28", to: "07-06" },
+      { theme: "summer", from: "07-07", to: "09-22" },
+      { theme: "autumn", from: "09-23", to: "10-14" },
+      { theme: "halloween", from: "10-15", to: "11-01" },
+      { theme: "autumn", from: "11-02", to: "11-30" },
+    ],
+    defaultTheme: "dusk",
 
     // Home Assistant cameras on the Cameras page, shown after the RTSP ones, e.g.
     // [{ key: "doorbellCamera", name: "Front Door" }]. The Ring doorbell can't give stills, so none.
