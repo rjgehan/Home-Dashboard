@@ -3907,7 +3907,9 @@ button.meal-item:hover {
     }
 
     .nav-item {
-        flex: 1 0 44px;
+        flex: 1 1 0;
+        min-width: 36px;
+        padding: 6px 0;
         width: auto;
         min-height: 48px;
     }
@@ -3959,5 +3961,25 @@ button.meal-item:hover {
 
     .tile-grid[data-lights-grid] .fan-card:has(.fan-status-chip + .fan-status-chip) {
         grid-column: 1 / -1;
+    }
+
+    /* Weather: one column, the radar gets a fixed height now that the page scrolls. */
+    .wx-layout {
+        grid-template-columns: minmax(0, 1fr);
+        flex: none;
+    }
+
+    .wx-sidebar > * {
+        flex: none;
+    }
+
+    .wx-radar-card {
+        flex: none;
+        padding: 12px;
+    }
+
+    .radar-wrap {
+        flex: none;
+        height: 300px;
     }
 }
