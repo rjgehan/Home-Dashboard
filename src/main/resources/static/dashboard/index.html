@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="christmas.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   </head>
   <body>
@@ -12,6 +13,7 @@
       Layout and class names mirror the Beach dashboard so the two share one stylesheet.
       <i data-icon="name"> placeholders are swapped for inline SVG icons by app.js on load.
     -->
+    <div class="temp-version" aria-hidden="true">PREVIEW v10</div>
     <main class="dashboard-shell">
       <section class="dashboard-stage" aria-live="polite">
         <!-- ================================================================ Home -->
@@ -132,13 +134,6 @@
 
         <!-- ================================================================ Lights -->
         <section class="dashboard-page" data-page="lights">
-          <div class="page-head">
-            <div>
-              <p class="eyebrow">Lights &amp; Fans</p>
-              <h1>Lights &amp; Fans</h1>
-            </div>
-            <span class="page-sub">Connected via Home Assistant</span>
-          </div>
           <div class="tile-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))" data-lights-grid></div>
         </section>
 
@@ -395,6 +390,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="config.js"></script>
+    <script src="christmas.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

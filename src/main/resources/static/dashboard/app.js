@@ -84,7 +84,21 @@
                     </div>
                 </button>`;
         }).join("");
-        const toggles = (dash.lightToggles || []).map((toggle) => `
+        // A toggle with `buttons` is one card with several on/off buttons (e.g. Den: Tree, Clauses).
+        const toggles = (dash.lightToggles || []).map((toggle) => toggle.buttons ? `
+            <div class="card fan-card">
+                <div class="card-head">
+                    <h3>${escapeHtml(toggle.name)}</h3>
+                    <span class="icon-badge">${icon("lights")}</span>
+                </div>
+                <div class="fan-card-status">
+                    ${toggle.buttons.map((b) => `
+                    <button type="button" class="chip-btn" data-light-toggle="${escapeHtml(b.key)}" aria-pressed="false">
+                        <span class="fan-status-chip" data-toggle-chip data-toggle-label="${escapeHtml(b.name)}">${icon("lights")}<span>${escapeHtml(b.name)} Off</span></span>
+                        <span class="fence-status-note" data-toggle-note hidden></span>
+                    </button>`).join("")}
+                </div>
+            </div>` : `
             <button type="button" class="card fan-card fence-card" data-light-toggle="${escapeHtml(toggle.key)}" aria-pressed="false">
                 <div class="card-head">
                     <h3>${escapeHtml(toggle.name)}</h3>
@@ -113,6 +127,7 @@
     const THEMES = [
         ["dusk", "Dusk"], ["sunrise", "Sunrise"], ["midday", "Midday"], ["sunset", "Sunset"],
         ["night", "Night"], ["autumn", "Autumn"], ["holiday", "Holiday"], ["winter", "Winter"],
+        ["christmas", "Christmas", "Twinkling lights, snow, candy canes and a sleigh"],
         ["live", "Live", "Colors shift automatically through the day"],
     ];
 
@@ -675,6 +690,14 @@
             document.documentElement.setAttribute("data-theme", theme);
         }
 
+        if (window.ChristmasFx) {
+            if (theme === "christmas") {
+                window.ChristmasFx.start();
+            } else {
+                window.ChristmasFx.stop();
+            }
+        }
+
         if (theme === "live") {
             applyLiveTheme();
             liveThemeTimer = setInterval(applyLiveTheme, 12000);
@@ -984,7 +1007,8 @@
         const chip = btn.querySelector("[data-toggle-chip]");
         if (chip) {
             chip.classList.toggle("is-on", on);
-            chip.querySelector("span").textContent = on ? "On" : "Off";
+            const label = chip.dataset.toggleLabel;
+            chip.querySelector("span").textContent = `${label ? `${label} ` : ""}${on ? "On" : "Off"}`;
         }
         const note = btn.querySelector("[data-toggle-note]");
         if (note) {
@@ -1013,7 +1037,7 @@
     setInterval(loadPlant, 60 * 1000);
 
     async function loadToggleStates() {
-        const keys = (dash.lightToggles || []).map((t) => t.key);
+        const keys = (dash.lightToggles || []).flatMap((t) => (t.buttons || [t]).map((b) => b.key));
         const states = await getStates(keys);
         keys.forEach((key, i) => syncToggleCard(key, states[i] && states[i].state === "on", isAvailable(states[i])));
     }

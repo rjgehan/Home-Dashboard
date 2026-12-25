@@ -4013,3 +4013,67 @@ button.meal-item:hover {
         bottom: 10px;
     }
 }
+
+/* TEMP: preview build tag, removed before merging. */
+.temp-version {
+    position: fixed;
+    z-index: 50;
+    top: 2px;
+    left: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffd24a;
+    pointer-events: none;
+}
+
+/* Lights & Fans has more cards than fit on a tablet screen, so this page scrolls. */
+.dashboard-page[data-page="lights"] {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-page[data-page="lights"] .tile-grid {
+    align-content: start;
+    flex: none;
+}
+
+/* Several on/off buttons inside one card (Den: Tree, Clauses). */
+.chip-btn {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    border-radius: 10px;
+    color: inherit;
+    background: none;
+    box-shadow: none;
+}
+
+.chip-btn:disabled {
+    opacity: 0.55;
+}
+
+.chip-btn .fan-status-chip {
+    width: 100%;
+}
+
+.chip-btn .fence-status-note {
+    display: block;
+    text-align: center;
+}
+
+/* Tablet / desktop: the Home forecast graph takes up the space left below the weather cards. */
+@media (min-width: 641px) {
+    .home-page .wx-chart-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 170px;
+    }
+
+    .home-page .wx-chart {
+        flex: 1;
+        height: auto;
+        min-height: 150px;
+    }
+}
