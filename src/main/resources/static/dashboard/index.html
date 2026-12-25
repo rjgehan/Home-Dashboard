@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home</title>
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="christmas.css" />
+    <link rel="stylesheet" href="themes.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   </head>
   <body>
@@ -13,7 +13,7 @@
       Layout and class names mirror the Beach dashboard so the two share one stylesheet.
       <i data-icon="name"> placeholders are swapped for inline SVG icons by app.js on load.
     -->
-    <div class="temp-version" aria-hidden="true">PREVIEW v10</div>
+    <div class="temp-version" aria-hidden="true">PREVIEW v12</div>
     <main class="dashboard-shell">
       <section class="dashboard-stage" aria-live="polite">
         <!-- ================================================================ Home -->
@@ -347,11 +347,7 @@
         <!-- ================================================================ Theme -->
         <section class="dashboard-page" data-page="theme">
           <div class="page-head">
-            <div>
-              <p class="eyebrow">Appearance</p>
-              <h1>Theme</h1>
-            </div>
-            <span class="page-sub">Pick a mood &middot; saved on this device</span>
+            <h1>Theme</h1>
           </div>
           <div class="card">
             <div class="card-head"><h3>Choose a theme</h3></div>
@@ -390,7 +386,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="config.js"></script>
-    <script src="christmas.js"></script>
+    <script src="themefx.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

@@ -125,9 +125,9 @@
     }
 
     const THEMES = [
-        ["dusk", "Dusk"], ["sunrise", "Sunrise"], ["midday", "Midday"], ["sunset", "Sunset"],
-        ["night", "Night"], ["autumn", "Autumn"], ["holiday", "Holiday"], ["winter", "Winter"],
-        ["christmas", "Christmas", "Twinkling lights, snow, candy canes and a sleigh"],
+        ["dusk", "Dusk"], ["night", "Night"],
+        ["christmas", "Christmas"], ["halloween", "Halloween"], ["fireworks", "4th of July"], ["valentine", "Valentine's"],
+        ["autumn", "Autumn"], ["spring", "Spring"], ["summer", "Summer Night"], ["newyear", "New Year's"],
         ["live", "Live", "Colors shift automatically through the day"],
     ];
 
@@ -690,12 +690,8 @@
             document.documentElement.setAttribute("data-theme", theme);
         }
 
-        if (window.ChristmasFx) {
-            if (theme === "christmas") {
-                window.ChristmasFx.start();
-            } else {
-                window.ChristmasFx.stop();
-            }
+        if (window.ThemeFx) {
+            window.ThemeFx.apply(theme);
         }
 
         if (theme === "live") {
