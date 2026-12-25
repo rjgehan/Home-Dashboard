@@ -3983,3 +3983,32 @@ button.meal-item:hover {
         height: 300px;
     }
 }
+
+/* ==========================================================================
+   Tablet / desktop: fill the whole screen. 100vh is the tallest the viewport gets (address bar
+   hidden), so on a tablet browser it can disagree with what's visible; dvh tracks the real height.
+   The top and bottom gaps are trimmed from 28px to 10px so the frame reaches the screen edges.
+   ========================================================================== */
+@media (min-width: 641px) {
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .dashboard-shell {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .dashboard-stage {
+        min-height: calc(100vh - 20px);
+        min-height: calc(100dvh - 20px);
+    }
+
+    .side-nav {
+        top: 10px;
+        bottom: 10px;
+    }
+}
