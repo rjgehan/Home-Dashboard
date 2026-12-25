@@ -761,9 +761,7 @@
         canvas.className = "fx-canvas";
         fg.appendChild(canvas);
         sim = runSim(canvas, spec.sim());
-        if (document.documentElement.classList.contains("is-night")) {
-            sim.pause();
-        }
+        syncSim();
         document.body.appendChild(root);
 
         resizeHandler = () => {
@@ -808,10 +806,14 @@
         }
     }
 
-    // Night: the particles stop and clear (the CSS freezes the rest, see themes.css).
-    function setNight(on) {
+    // The particles run only by day and only while the Effects toggle is on; otherwise they stop and
+    // clear (the CSS hides the fog and stars and freezes everything else, see themes.css).
+    let night = false;
+    let particlesOn = true;
+
+    function syncSim() {
         if (sim) {
-            if (on) {
+            if (night || !particlesOn) {
                 sim.pause();
             } else {
                 sim.resume();
@@ -819,5 +821,15 @@
         }
     }
 
-    window.ThemeFx = { apply, setNight };
+    function setNight(on) {
+        night = on;
+        syncSim();
+    }
+
+    function setParticles(on) {
+        particlesOn = on;
+        syncSim();
+    }
+
+    window.ThemeFx = { apply, setNight, setParticles };
 })();

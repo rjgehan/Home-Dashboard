@@ -809,6 +809,30 @@
         }
     }
 
+    /* ---- Decoration toggles (remembered on this device, whatever the theme) ---- */
+    const FX_OPTIONS = { particles: "fx-no-particles", garland: "fx-no-garland", border: "fx-no-border" };
+
+    function applyFxOptions() {
+        Object.keys(FX_OPTIONS).forEach((name) => {
+            const on = readStorage(`dashboard-fx-${name}`) !== "off";
+            document.documentElement.classList.toggle(FX_OPTIONS[name], !on);
+            document.querySelectorAll(`[data-fx-toggle="${name}"]`).forEach((btn) => btn.setAttribute("aria-checked", String(on)));
+            if (name === "particles" && window.ThemeFx) {
+                window.ThemeFx.setParticles(on);
+            }
+        });
+    }
+
+    document.querySelectorAll("[data-fx-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const key = `dashboard-fx-${btn.dataset.fxToggle}`;
+            writeStorage(key, readStorage(key) === "off" ? "on" : "off");
+            applyFxOptions();
+        });
+    });
+
+    applyFxOptions();
+
     const savedTheme = readStorage(THEME_KEY);
     applyTheme(savedTheme && THEMES.some(([key]) => key === savedTheme) ? savedTheme : "auto", false);
 
