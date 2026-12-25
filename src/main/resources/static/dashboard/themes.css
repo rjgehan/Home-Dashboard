@@ -37,14 +37,14 @@
 }
 
 [data-theme="valentine"] {
-    --ink: #fff0f5; --muted: #f0c4d4; --line: rgba(255, 150, 190, 0.3);
-    --surface: rgba(40, 8, 28, 0.84); --surface-strong: rgba(66, 12, 44, 0.95); --surface-soft: rgba(40, 8, 28, 0.6);
-    --page: #240717; --accent: #ff6fa3; --accent-ink: #3a0720; --accent-soft: rgba(255, 111, 163, 0.2); --sand: #ffc9d9;
-    --bg-a: #1a0613; --bg-b: #4a0f2e; --bg-c: #7a1745; --bg-d: #2b0b22;
-    --frame-bg: repeating-linear-gradient(135deg, #ff5c8a 0 10px, #ffe0ea 10px 20px); --frame-tile: 28.3px;
-    --nav-active-bg: repeating-linear-gradient(135deg, #ff5c8a 0 9px, #ff86a9 9px 18px); --nav-active-ink: #3a0720;
-    --glow-a: rgba(255, 92, 138, 0.2); --glow-b: rgba(255, 194, 214, 0.1); --glow-c: rgba(255, 46, 99, 0.16);
-    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 26 C2 15 6 4 15 11 C24 4 28 15 15 26 Z' fill='%23ff5c8a' stroke='%23ffe0ea' stroke-width='1.4'/%3E%3C/svg%3E");
+    --ink: #fff0f3; --muted: #e8c0c8; --line: rgba(230, 100, 120, 0.3);
+    --surface: rgba(38, 8, 18, 0.85); --surface-strong: rgba(62, 12, 28, 0.95); --surface-soft: rgba(38, 8, 18, 0.6);
+    --page: #220710; --accent: #e8485f; --accent-ink: #2d0510; --accent-soft: rgba(232, 72, 95, 0.2); --sand: #f2b8a8;
+    --bg-a: #170509; --bg-b: #440d1d; --bg-c: #741a30; --bg-d: #2a0a15;
+    --frame-bg: repeating-linear-gradient(135deg, #c1243d 0 10px, #f3e2d6 10px 20px); --frame-tile: 28.3px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #c1243d 0 9px, #e8485f 9px 18px);
+    --glow-a: rgba(220, 50, 70, 0.2); --glow-b: rgba(242, 184, 168, 0.1); --glow-c: rgba(160, 30, 55, 0.2);
+    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 26 C2 15 6 4 15 11 C24 4 28 15 15 26 Z' fill='%23c1243d' stroke='%23f3e2d6' stroke-width='1.4'/%3E%3C/svg%3E");
 }
 
 [data-theme="autumn"] {
@@ -59,14 +59,14 @@
 }
 
 [data-theme="spring"] {
-    --ink: #f4fff8; --muted: #c3e3d0; --line: rgba(255, 180, 220, 0.3);
+    --ink: #f4fff8; --muted: #c3e3d0; --line: rgba(170, 230, 190, 0.3);
     --surface: rgba(8, 36, 30, 0.84); --surface-strong: rgba(14, 60, 50, 0.95); --surface-soft: rgba(8, 36, 30, 0.6);
-    --page: #0b2420; --accent: #ff9ccf; --accent-ink: #3b0a26; --accent-soft: rgba(255, 156, 207, 0.22); --sand: #ffe28a;
+    --page: #0b2420; --accent: #86e0a3; --accent-ink: #08301a; --accent-soft: rgba(134, 224, 163, 0.2); --sand: #ffe28a;
     --bg-a: #0b1f1e; --bg-b: #14463f; --bg-c: #2a6f55; --bg-d: #12392f;
-    --frame-bg: repeating-linear-gradient(135deg, #ff9ccf 0 10px, #b9f0c8 10px 20px, #ffe28a 20px 30px); --frame-tile: 42.43px;
-    --nav-active-bg: repeating-linear-gradient(135deg, #ff9ccf 0 9px, #ffc2e0 9px 18px); --nav-active-ink: #3b0a26;
-    --glow-a: rgba(255, 156, 207, 0.17); --glow-b: rgba(255, 226, 138, 0.12); --glow-c: rgba(185, 162, 255, 0.14);
-    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23ff9ccf' stroke='%23fff0f6' stroke-width='1'%3E%3Ccircle cx='15' cy='7' r='5.5'/%3E%3Ccircle cx='22.6' cy='12.5' r='5.5'/%3E%3Ccircle cx='19.7' cy='21.5' r='5.5'/%3E%3Ccircle cx='10.3' cy='21.5' r='5.5'/%3E%3Ccircle cx='7.4' cy='12.5' r='5.5'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='4' fill='%23ffd23f'/%3E%3C/svg%3E");
+    --frame-bg: repeating-linear-gradient(135deg, #86e0a3 0 10px, #fff3c4 10px 20px, #ffd23f 20px 30px); --frame-tile: 42.43px;
+    --nav-active-bg: repeating-linear-gradient(135deg, #86e0a3 0 9px, #5fc987 9px 18px); --nav-active-ink: #08301a;
+    --glow-a: rgba(134, 224, 163, 0.17); --glow-b: rgba(255, 226, 138, 0.12); --glow-c: rgba(110, 193, 255, 0.14);
+    --topper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23ffffff' stroke='%23d6e8c0' stroke-width='1'%3E%3Ccircle cx='15' cy='7' r='5.5'/%3E%3Ccircle cx='22.6' cy='12.5' r='5.5'/%3E%3Ccircle cx='19.7' cy='21.5' r='5.5'/%3E%3Ccircle cx='10.3' cy='21.5' r='5.5'/%3E%3Ccircle cx='7.4' cy='12.5' r='5.5'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='4' fill='%23ffb703'/%3E%3C/svg%3E");
 }
 
 [data-theme="summer"] {
@@ -86,7 +86,7 @@
     --bg-a: #06060a; --bg-b: #14141f; --bg-c: #2a2410; --bg-d: #0b0b12;
     --frame-bg: repeating-linear-gradient(135deg, #ffd24a 0 10px, #8a6a10 10px 20px, #fff2b8 20px 30px); --frame-tile: 42.43px;
     --nav-active-bg: repeating-linear-gradient(135deg, #ffd24a 0 9px, #e0a92a 9px 18px); --nav-active-ink: #241a00;
-    --glow-a: rgba(255, 210, 74, 0.16); --glow-b: rgba(230, 232, 242, 0.1); --glow-c: rgba(255, 127, 168, 0.1);
+    --glow-a: rgba(255, 210, 74, 0.16); --glow-b: rgba(230, 232, 242, 0.1); --glow-c: rgba(95, 160, 255, 0.1);
 }
 
 /* ---- Effect layers ---- */

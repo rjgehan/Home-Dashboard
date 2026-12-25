@@ -94,7 +94,7 @@
                 const a = (i / 5) * TAU;
                 svgEl("circle", { cx: (Math.cos(a) * 6.2).toFixed(2), cy: (Math.sin(a) * 6.2).toFixed(2), r: 5, fill: color, stroke: "rgba(0,0,0,0.15)", "stroke-width": 0.6 }, f);
             }
-            svgEl("circle", { cx: 0, cy: 0, r: 3.2, fill: color === "#ffe28a" ? "#ff9ccf" : "#ffd23f" }, f);
+            svgEl("circle", { cx: 0, cy: 0, r: 3.2, fill: color === "#8ec5ff" ? "#ffd23f" : "#f0932b" }, f);
         },
     };
 
@@ -170,8 +170,8 @@
         },
         heartBalloon() {
             return `<path d="M34,150 C30,136 38,128 34,112 C32,104 34,98 34,92" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/>
-                <path d="M34,92 L29,100 L39,100 Z" fill="#e0245e"/>
-                <path d="M34,90 C6,66 8,28 34,40 C60,28 62,66 34,90 Z" fill="#ff4d7d"/>
+                <path d="M34,92 L29,100 L39,100 Z" fill="#9c1d3a"/>
+                <path d="M34,90 C6,66 8,28 34,40 C60,28 62,66 34,90 Z" fill="#c8283f"/>
                 <path d="M34,90 C6,66 8,28 34,40 C60,28 62,66 34,90 Z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/>
                 <ellipse cx="21" cy="50" rx="5" ry="9" fill="rgba(255,255,255,0.4)" transform="rotate(25 21 50)"/>`;
         },
@@ -189,8 +189,8 @@
                 <path d="M46,152 C46,134 48,118 46,102" fill="none" stroke="#3f9a52" stroke-width="4" stroke-linecap="round"/>
                 <path d="M24,150 C8,140 6,124 12,116 C18,126 24,134 24,150 Z" fill="#4fb363"/>
                 <path d="M46,150 C60,142 62,130 58,124 C52,132 46,138 46,150 Z" fill="#4fb363"/>
-                <path d="M12,82 C10,66 16,58 24,56 C32,58 38,66 36,82 C32,88 16,88 12,82 Z" fill="#ff7fb5"/>
-                <path d="M24,56 C21,64 20,74 24,86 C28,74 27,64 24,56 Z" fill="#ff9fc9"/>
+                <path d="M12,82 C10,66 16,58 24,56 C32,58 38,66 36,82 C32,88 16,88 12,82 Z" fill="#ff6b3d"/>
+                <path d="M24,56 C21,64 20,74 24,86 C28,74 27,64 24,56 Z" fill="#ff8f66"/>
                 <path d="M34,100 C32,86 38,78 46,76 C54,78 60,86 58,100 C54,106 38,106 34,100 Z" fill="#ffd23f"/>
                 <path d="M46,76 C43,84 42,94 46,104 C50,94 49,84 46,76 Z" fill="#ffe27a"/>`;
         },
@@ -333,8 +333,8 @@
     });
 
     const heartsSim = () => driftSim({
-        min: 18, max: 44, perPixel: 22000, size: [6, 16], speed: [24, 62], alpha: [0.45, 0.9], rise: true, upright: true,
-        colors: ["#ff5c8a", "#ff9ebd", "#ff2e63", "#ffc2d6", "#ff7aa8"],
+        min: 14, max: 34, perPixel: 28000, size: [5, 13], speed: [24, 58], alpha: [0.4, 0.85], rise: true, upright: true,
+        colors: ["#e0364f", "#c0233f", "#f0627a", "#9c1d3a", "#f2b8a8"],
         draw(ctx, p) {
             heartPath(ctx, p.size);
             ctx.fill();
@@ -343,7 +343,7 @@
 
     const confettiSim = () => driftSim({
         min: 50, max: 120, perPixel: 9000, size: [3, 6.5], speed: [40, 110], alpha: [0.7, 1],
-        colors: ["#ffd24a", "#fff2b8", "#e6e8f2", "#ff7fa8", "#7fb4ff", "#ffffff"],
+        colors: ["#ffd24a", "#fff2b8", "#e6e8f2", "#5fd0c8", "#7fb4ff", "#ffffff"],
         draw(ctx, p) {
             ctx.scale(1, Math.cos(p.flip));
             ctx.fillRect(-p.size, -p.size * 0.55, p.size * 2, p.size * 1.1);
@@ -354,7 +354,7 @@
     function springSim() {
         const petals = driftSim({
             min: 24, max: 60, perPixel: 16000, size: [4, 8.5], speed: [18, 46], alpha: [0.6, 0.95],
-            colors: ["#ffc2dc", "#ffa6cc", "#ffd9ea", "#ffb3d3", "#fff0f6"],
+            colors: ["#ffffff", "#fff3c4", "#e6f5d0", "#ffe9a8", "#f4fbe8"],
             draw(ctx, p) {
                 ctx.beginPath();
                 ctx.ellipse(0, 0, p.size * 0.62, p.size, 0, 0, TAU);
@@ -365,7 +365,7 @@
         return {
             init(w, h) {
                 petals.init(w, h);
-                flies = ["#ffb3e6", "#a9ceff", "#ffe28a"].map((color, i) => ({
+                flies = ["#ff9f43", "#6ec1ff", "#ffd23f"].map((color, i) => ({
                     color, cx: w * (0.25 + i * 0.25), cy: h * rand(0.3, 0.6), ax: rand(120, 260), ay: rand(60, 130),
                     fx: rand(0.00018, 0.00032), fy: rand(0.00022, 0.00042), phase: rand(0, TAU), size: rand(8, 11),
                 }));
@@ -697,7 +697,7 @@
        ================================================================================== */
     const THEME_FX = {
         christmas: {
-            garland: { type: "bulb", colors: ["#ff4757", "#ffcf4a", "#3ddc84", "#4aa8ff", "#ff8ad8"], wire: "#0d1f17" },
+            garland: { type: "bulb", colors: ["#ff4757", "#ffcf4a", "#3ddc84", "#4aa8ff", "#fff1c9"], wire: "#0d1f17" },
             stand: { art: "cane", flip: true },
             sim: snowSim,
             stars: 70,
@@ -715,7 +715,7 @@
             stars: 50,
         },
         valentine: {
-            garland: { type: "heart", colors: ["#ff5c8a", "#ff9ebd", "#ff2e63", "#ffc2d6"], wire: "#5a1a3a", spacing: 34 },
+            garland: { type: "heart", colors: ["#e0364f", "#c0233f", "#f0627a", "#9c1d3a"], wire: "#4a1020", spacing: 34 },
             stand: { art: "heartBalloon", float: true },
             sim: heartsSim,
         },
@@ -725,7 +725,7 @@
             sim: leavesSim,
         },
         spring: {
-            garland: { type: "flower", colors: ["#ff9ccf", "#ffe28a", "#b9a2ff", "#ffffff"], wire: "#1d4a2f", spacing: 34 },
+            garland: { type: "flower", colors: ["#ffe28a", "#ffffff", "#8ec5ff", "#ffd23f"], wire: "#1d4a2f", spacing: 34 },
             stand: { art: "tulips" },
             sim: springSim,
         },
