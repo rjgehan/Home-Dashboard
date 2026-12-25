@@ -11,6 +11,7 @@
     const ICONS = {
         home: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h5v-6h2v6h5v-9.5"/>',
         weather: '<circle cx="12" cy="9" r="3.4"/><path d="M12 2.8v1.8M12 13.6v1.8M5.5 9h1.8M16.7 9h1.8M7.4 4.4l1.3 1.3M15.6 4.4l-1.3 1.3M7.4 13.6l1.3-1.3M15.6 13.6l-1.3-1.3"/><path d="M6.5 21a3.6 3.6 0 0 1 .4-7.2 4.6 4.6 0 0 1 8.7 1.4A3.1 3.1 0 0 1 15.2 21Z"/>',
+        drop: '<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/>',
         lights: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.2 11.1c.6.5 1 1.2 1 2h4.4c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
         security: '<path d="M12 3l7 3v5c0 5-3.4 7.8-7 9-3.6-1.2-7-4-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4.5"/>',
         media: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.3v7.4l6-3.7Z"/>',
@@ -991,6 +992,25 @@
             note.hidden = available;
         }
     }
+
+    // Soil moisture next to the clock on Home; hidden while the sensor is unavailable.
+    async function loadPlant() {
+        const el = document.querySelector("[data-plant]");
+        if (!el) {
+            return;
+        }
+        const [moisture, battery] = await getStates(["plantMoisture", "plantBattery"]);
+        const ok = isAvailable(moisture) && !Number.isNaN(Number(moisture.state));
+        el.hidden = !ok;
+        if (!ok) {
+            return;
+        }
+        el.querySelector("[data-plant-value]").textContent = `${Math.round(Number(moisture.state))}%`;
+        el.querySelector("[data-plant-battery]").textContent =
+            isAvailable(battery) && !Number.isNaN(Number(battery.state)) ? `Battery ${Math.round(Number(battery.state))}%` : "";
+    }
+    loadPlant();
+    setInterval(loadPlant, 60 * 1000);
 
     async function loadToggleStates() {
         const keys = (dash.lightToggles || []).map((t) => t.key);

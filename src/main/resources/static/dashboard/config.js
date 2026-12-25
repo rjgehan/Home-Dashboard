@@ -32,6 +32,14 @@ window.HA_CONFIG = {
     bigCouchLights: "switch.big_couch_lights",
     tableLights: "switch.table_lights",
     xmasTree: "switch.tree_socket_1",
+    livingRoomTree: "switch.third_reality_inc_3rsp02064z_2",
+    bathroomTree: "switch.third_reality_inc_3rsp02064z",
+    outsideTrees: "switch.third_reality_inc_3rsp02064z_3",
+    denTree: "switch.third_reality_inc_3rdp01072z_left",
+    theClauses: "switch.third_reality_inc_3rdp01072z_right",
+    // Zigbee soil moisture sensor ("Kitchen plant"), shown beside the clock on Home.
+    plantMoisture: "sensor.kitchen_plant_soil_moisture",
+    plantBattery: "sensor.kitchen_plant_battery",
     // Hubspace; "Porch Lights" in the Hubspace app, "Front lights" in Home Assistant.
     porchLights: "switch.front_lights_switch",
     doorbellCamera: "camera.front_door",
@@ -60,6 +68,11 @@ window.HA_CONFIG = {
       { key: "bigCouchLights", name: "Big Couch" },
       { key: "tableLights", name: "Table Lights" },
       { key: "xmasTree", name: "Christmas Tree" },
+      { key: "livingRoomTree", name: "Living Room Tree" },
+      { key: "denTree", name: "Den Tree" },
+      { key: "theClauses", name: "The Clauses" },
+      { key: "bathroomTree", name: "Bathroom Tree" },
+      { key: "outsideTrees", name: "Outside Trees" },
     ],
 
     // Home Assistant cameras on the Cameras page, shown after the RTSP ones, e.g.
